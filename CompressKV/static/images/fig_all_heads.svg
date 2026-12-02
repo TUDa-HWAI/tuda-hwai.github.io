@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="'Google Sans','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-label="Conventional eviction: attention scores of all heads are summed and an important token in the middle of the prompt is evicted">
+  <style>
+    .t { font-size: 13px; fill: #667085; }
+    .h { font-size: 13px; font-weight: 700; fill: #3b4658; }
+    .box { font-size: 14px; font-weight: 700; fill: #22314d; }
+    .bad { font-size: 13px; font-weight: 700; fill: #e34948; }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a9ab5"/>
+    </marker>
+  </defs>
+  <rect width="560" height="330" fill="#ffffff"/>
+
+  <text x="280" y="18" text-anchor="middle" class="t">one GQA group: query heads sharing a KV cache</text>
+  <g>
+    <circle cx="175" cy="48" r="18" fill="#eef2f8" stroke="#8a9ab5" stroke-width="1.5"/><text x="175" y="53" text-anchor="middle" class="h">h1</text>
+    <circle cx="245" cy="48" r="18" fill="#eef2f8" stroke="#8a9ab5" stroke-width="1.5"/><text x="245" y="53" text-anchor="middle" class="h">h2</text>
+    <circle cx="315" cy="48" r="18" fill="#eef2f8" stroke="#8a9ab5" stroke-width="1.5"/><text x="315" y="53" text-anchor="middle" class="h">h3</text>
+    <circle cx="385" cy="48" r="18" fill="#eef2f8" stroke="#8a9ab5" stroke-width="1.5"/><text x="385" y="53" text-anchor="middle" class="h">h4</text>
+  </g>
+  <g stroke="#8a9ab5" stroke-width="1.5" marker-end="url(#ar)">
+    <line x1="182" y1="66" x2="236" y2="104"/>
+    <line x1="247" y1="67" x2="262" y2="104"/>
+    <line x1="313" y1="67" x2="298" y2="104"/>
+    <line x1="378" y1="66" x2="324" y2="104"/>
+  </g>
+  <rect x="170" y="106" width="220" height="36" rx="18" fill="#f5f7fb" stroke="#c9d3e3"/>
+  <text x="280" y="129" text-anchor="middle" class="box">sum of scores over all heads</text>
+  <line x1="280" y1="144" x2="280" y2="176" stroke="#8a9ab5" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <text x="40" y="192" class="t">prompt tokens</text>
+  <!-- 16 tokens; kept: 0,1,12,13,14,15 ; key token at 8 evicted -->
+  <g stroke-width="1.5">
+    <rect x="40"  y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="70"  y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="100" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="130" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="160" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="190" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="220" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="250" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="280" y="200" width="26" height="34" rx="5" fill="#fff5f5" stroke="#e34948" stroke-dasharray="3 3"/>
+    <rect x="310" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="340" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="370" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="400" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="430" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="460" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="490" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+  </g>
+  <text x="293" y="223" text-anchor="middle" font-size="15" fill="#e34948">★</text>
+  <text x="293" y="256" text-anchor="middle" class="bad">key token evicted</text>
+  <text x="68" y="256" text-anchor="middle" class="t">start</text>
+  <text x="458" y="256" text-anchor="middle" class="t">end</text>
+
+  <!-- legend -->
+  <g transform="translate(96,292)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#cfe0fa" stroke="#2a78d6" stroke-width="1.5"/>
+    <text x="22" y="13" class="t">kept in KV cache</text>
+    <rect x="146" y="0" width="16" height="16" rx="3" fill="#ffffff" stroke="#d6dbe4" stroke-width="1.5"/>
+    <text x="168" y="13" class="t">evicted</text>
+    <text x="246" y="14" font-size="15" fill="#3b4658">★</text>
+    <text x="264" y="13" class="t">important token</text>
+  </g>
+</svg>

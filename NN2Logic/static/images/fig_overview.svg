@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="'Google Sans','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-label="NN2Logic: a neural network is converted into an equivalent decision tree, a path with a constant leaf is compiled into if/else code, and the CPU runs the code as an early exit before the full network">
+  <style>
+    .ttl { font-size: 16px; font-weight: 800; fill: #22314d; }
+    .t { font-size: 13px; fill: #667085; }
+    .step { font-size: 13px; font-weight: 700; fill: #3155b7; }
+    .node { font-size: 12.5px; font-weight: 700; fill: #22314d; }
+    .leaf { font-size: 13px; font-weight: 800; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'Courier New', monospace; font-size: 13px; fill: #1f2430; }
+    .cmt { fill: #7a8699; }
+    .kw { fill: #7c3aed; font-weight: 700; }
+    .foot { font-size: 14.5px; fill: #2b3342; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3155b7"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="350" fill="#ffffff"/>
+
+  <!-- panel titles -->
+  <text x="145" y="26" text-anchor="middle" class="ttl">Neural network</text>
+  <text x="485" y="26" text-anchor="middle" class="ttl">Equivalent decision tree</text>
+  <text x="840" y="26" text-anchor="middle" class="ttl">Logic flow (C code)</text>
+
+  <!-- panels -->
+  <rect x="20"  y="40" width="250" height="216" rx="16" fill="#f7f9fd" stroke="#e3e8f1"/>
+  <rect x="345" y="40" width="280" height="216" rx="16" fill="#f7f9fd" stroke="#e3e8f1"/>
+  <rect x="700" y="40" width="280" height="216" rx="16" fill="#f7f9fd" stroke="#e3e8f1"/>
+
+  <!-- panel 1: small fully connected network -->
+  <g stroke="#c9d3e3" stroke-width="1.2">
+    <line x1="70" y1="100" x2="145" y2="85"/><line x1="70" y1="100" x2="145" y2="125"/><line x1="70" y1="100" x2="145" y2="165"/><line x1="70" y1="100" x2="145" y2="205"/>
+    <line x1="70" y1="148" x2="145" y2="85"/><line x1="70" y1="148" x2="145" y2="125"/><line x1="70" y1="148" x2="145" y2="165"/><line x1="70" y1="148" x2="145" y2="205"/>
+    <line x1="70" y1="196" x2="145" y2="85"/><line x1="70" y1="196" x2="145" y2="125"/><line x1="70" y1="196" x2="145" y2="165"/><line x1="70" y1="196" x2="145" y2="205"/>
+    <line x1="145" y1="85" x2="220" y2="125"/><line x1="145" y1="85" x2="220" y2="171"/>
+    <line x1="145" y1="125" x2="220" y2="125"/><line x1="145" y1="125" x2="220" y2="171"/>
+    <line x1="145" y1="165" x2="220" y2="125"/><line x1="145" y1="165" x2="220" y2="171"/>
+    <line x1="145" y1="205" x2="220" y2="125"/><line x1="145" y1="205" x2="220" y2="171"/>
+  </g>
+  <g fill="#ffffff" stroke="#6b7fa3" stroke-width="1.6">
+    <circle cx="70" cy="100" r="11"/><circle cx="70" cy="148" r="11"/><circle cx="70" cy="196" r="11"/>
+    <circle cx="145" cy="85" r="11"/><circle cx="145" cy="125" r="11"/><circle cx="145" cy="165" r="11"/><circle cx="145" cy="205" r="11"/>
+    <circle cx="220" cy="125" r="11"/><circle cx="220" cy="171" r="11"/>
+  </g>
+  <text x="145" y="244" text-anchor="middle" class="t">many multiply-accumulate (MAC) operations</text>
+
+  <!-- arrow 1 -->
+  <line x1="276" y1="148" x2="338" y2="148" stroke="#3155b7" stroke-width="2" marker-end="url(#a)"/>
+  <text x="307" y="138" text-anchor="middle" class="step">① convert</text>
+  <text x="307" y="170" text-anchor="middle" class="t">training data</text>
+
+  <!-- panel 2: decision tree -->
+  <g stroke-width="1.6" fill="none">
+    <line x1="485" y1="86" x2="415" y2="128" stroke="#c9d3e3"/>
+    <line x1="485" y1="86" x2="555" y2="128" stroke="#3aa655" stroke-width="3"/>
+    <line x1="415" y1="152" x2="385" y2="196" stroke="#c9d3e3"/>
+    <line x1="415" y1="152" x2="445" y2="196" stroke="#c9d3e3"/>
+    <line x1="555" y1="152" x2="525" y2="196" stroke="#3aa655" stroke-width="3"/>
+    <line x1="555" y1="152" x2="585" y2="196" stroke="#c9d3e3"/>
+  </g>
+  <rect x="435" y="62" width="100" height="26" rx="13" fill="#ffffff" stroke="#6b7fa3" stroke-width="1.5"/>
+  <text x="485" y="80" text-anchor="middle" class="node">a₁(x) &gt; 0 ?</text>
+  <rect x="368" y="128" width="94" height="26" rx="13" fill="#ffffff" stroke="#6b7fa3" stroke-width="1.5"/>
+  <text x="415" y="146" text-anchor="middle" class="node">a₃(x) &gt; 0 ?</text>
+  <rect x="508" y="128" width="94" height="26" rx="13" fill="#ffffff" stroke="#6b7fa3" stroke-width="1.5"/>
+  <text x="555" y="146" text-anchor="middle" class="node">a₄(x) &gt; 0 ?</text>
+  <text x="438" y="104" text-anchor="end" class="t">no</text>
+  <text x="532" y="104" class="t">yes</text>
+  <text x="522" y="178" text-anchor="end" class="t">no</text>
+  <text x="586" y="178" class="t">yes</text>
+  <rect x="363" y="196" width="44" height="28" rx="8" fill="#eef2f8" stroke="#b6c2d6"/><text x="385" y="215" text-anchor="middle" class="leaf" fill="#53627e">f(x)</text>
+  <rect x="423" y="196" width="44" height="28" rx="8" fill="#eef2f8" stroke="#b6c2d6"/><text x="445" y="215" text-anchor="middle" class="leaf" fill="#53627e">f(x)</text>
+  <rect x="503" y="196" width="44" height="28" rx="8" fill="#dff3e4" stroke="#3aa655" stroke-width="2"/><text x="525" y="215" text-anchor="middle" class="leaf" fill="#2f8a47">c₁</text>
+  <rect x="563" y="196" width="44" height="28" rx="8" fill="#eef2f8" stroke="#b6c2d6"/><text x="585" y="215" text-anchor="middle" class="leaf" fill="#53627e">f(x)</text>
+  <text x="485" y="246" text-anchor="middle" class="t">green: path ending in a constant class</text>
+
+  <!-- arrow 2 -->
+  <line x1="631" y1="148" x2="693" y2="148" stroke="#3155b7" stroke-width="2" marker-end="url(#a)"/>
+  <text x="662" y="138" text-anchor="middle" class="step">② select</text>
+  <text x="662" y="170" text-anchor="middle" class="t">&amp; compress</text>
+
+  <!-- panel 3: code -->
+  <rect x="716" y="66" width="248" height="146" rx="10" fill="#ffffff" stroke="#e3e8f1"/>
+  <text x="730" y="94" class="code" xml:space="preserve" style="white-space:pre"><tspan class="kw">if</tspan> (a1(x) &gt; 0 &amp;&amp;</text>
+  <text x="730" y="114" class="code" xml:space="preserve" style="white-space:pre">    a4(x) &lt;= 0)</text>
+  <text x="730" y="134" class="code" xml:space="preserve" style="white-space:pre">  <tspan class="kw">return</tspan> c1;  <tspan class="cmt">// early exit</tspan></text>
+  <text x="730" y="164" class="code" xml:space="preserve" style="white-space:pre"><tspan class="kw">return</tspan> nn(x); <tspan class="cmt">// full net</tspan></text>
+  <text x="730" y="196" class="code cmt">// few MACs on the fast path</text>
+  <text x="840" y="244" text-anchor="middle" class="t">aᵢ(x): pre-activation of neuron i</text>
+
+  <!-- bottom: hybrid execution -->
+  <rect x="20" y="276" width="960" height="56" rx="16" fill="#eef4fd" stroke="#d3e2f8"/>
+  <text x="500" y="309" text-anchor="middle" class="foot"><tspan class="step" font-size="14.5">③ Hybrid execution on the CPU:</tspan> inputs on a selected path exit early through the if/else code; all other inputs run the original network.</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="'Google Sans','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-label="CompressKV: only semantic retrieval heads select tokens, so the important token and its context stay in the cache">
+  <style>
+    .t { font-size: 13px; fill: #667085; }
+    .h { font-size: 13px; font-weight: 700; fill: #3b4658; }
+    .box { font-size: 14px; font-weight: 700; fill: #22314d; }
+    .good { font-size: 13px; font-weight: 700; fill: #2f8a47; }
+  </style>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3aa655"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a9ab5"/>
+    </marker>
+  </defs>
+  <rect width="560" height="330" fill="#ffffff"/>
+
+  <text x="280" y="18" text-anchor="middle" class="t">same GQA group: only semantic retrieval heads decide</text>
+  <g>
+    <circle cx="175" cy="48" r="18" fill="#f5f7fb" stroke="#c9d3e3" stroke-width="1.5" stroke-dasharray="3 3"/><text x="175" y="53" text-anchor="middle" class="h" fill-opacity="0.45">h1</text>
+    <circle cx="245" cy="48" r="18" fill="#dff3e4" stroke="#3aa655" stroke-width="2"/><text x="245" y="53" text-anchor="middle" class="h">h2</text>
+    <circle cx="315" cy="48" r="18" fill="#f5f7fb" stroke="#c9d3e3" stroke-width="1.5" stroke-dasharray="3 3"/><text x="315" y="53" text-anchor="middle" class="h" fill-opacity="0.45">h3</text>
+    <circle cx="385" cy="48" r="18" fill="#dff3e4" stroke="#3aa655" stroke-width="2"/><text x="385" y="53" text-anchor="middle" class="h">h4</text>
+  </g>
+  <g stroke="#3aa655" stroke-width="1.8" marker-end="url(#ag)">
+    <line x1="252" y1="66" x2="268" y2="104"/>
+    <line x1="378" y1="66" x2="318" y2="104"/>
+  </g>
+  <rect x="150" y="106" width="260" height="36" rx="18" fill="#f2fbf4" stroke="#a9dcb6"/>
+  <text x="280" y="129" text-anchor="middle" class="box">semantic retrieval heads select</text>
+  <line x1="280" y1="144" x2="280" y2="176" stroke="#8a9ab5" stroke-width="1.5" marker-end="url(#ab)"/>
+
+  <text x="40" y="192" class="t">prompt tokens (same cache budget)</text>
+  <!-- 16 tokens; kept: 0,7,8,9,14,15 -->
+  <g stroke-width="1.5">
+    <rect x="40"  y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="70"  y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="100" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="130" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="160" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="190" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="220" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="250" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="280" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6" stroke-width="2.2"/>
+    <rect x="310" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="340" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="370" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="400" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="430" y="200" width="26" height="34" rx="5" fill="#ffffff" stroke="#d6dbe4"/>
+    <rect x="460" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+    <rect x="490" y="200" width="26" height="34" rx="5" fill="#cfe0fa" stroke="#2a78d6"/>
+  </g>
+  <text x="293" y="223" text-anchor="middle" font-size="15" fill="#162033">★</text>
+  <path d="M250 242 v6 h86 v-6" fill="none" stroke="#3aa655" stroke-width="1.5"/>
+  <text x="293" y="264" text-anchor="middle" class="good">key token + its context kept</text>
+
+  <!-- legend -->
+  <g transform="translate(96,292)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#cfe0fa" stroke="#2a78d6" stroke-width="1.5"/>
+    <text x="22" y="13" class="t">kept in KV cache</text>
+    <rect x="146" y="0" width="16" height="16" rx="3" fill="#ffffff" stroke="#d6dbe4" stroke-width="1.5"/>
+    <text x="168" y="13" class="t">evicted</text>
+    <circle cx="254" cy="8" r="8" fill="#dff3e4" stroke="#3aa655" stroke-width="1.5"/>
+    <text x="268" y="13" class="t">semantic retrieval head</text>
+  </g>
+</svg>

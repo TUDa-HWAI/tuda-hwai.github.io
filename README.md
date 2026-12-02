@@ -4,3 +4,7 @@ Project pages of the [Hardware for Artificial Intelligence (HWAI)](https://www.h
 Each project lives in its own folder and is served at `https://tuda-hwai.github.io/<Project>/`.
 
 - [DeclareViT](https://tuda-hwai.github.io/DeclareViT/): Decoupling Early Classification from Feature Refinement with Exit Query for Efficient ViTs
+- [Basis Sharing](https://tuda-hwai.github.io/Basis_Sharing/): Cross-Layer Parameter Sharing for Large Language Model Compression (ICLR 2025)
+- [CompressKV](https://tuda-hwai.github.io/CompressKV/): Semantic-Retrieval-Guided KV-Cache Compression for Resource-Efficient Long-Context LLM Inference (SuRE'26)
+- [Class-Aware Pruning](https://tuda-hwai.github.io/Class-Aware-Pruning/): Class-Aware Pruning for Efficient Neural Networks (DATE 2024)
+- [NN2Logic](https://tuda-hwai.github.io/NN2Logic/): Conversion of Neural Networks into Logic Flows for Edge Computing (DATE 2026)

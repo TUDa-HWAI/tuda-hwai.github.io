@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Basis Sharing (ICLR 2025) compresses large language models without fine-tuning: weight matrices of different layers share one set of SVD basis vectors while each layer keeps its own coefficients. Up to 25% lower perplexity than SVD-based methods at the same compression ratio.">
+  <meta name="keywords" content="Basis Sharing, LLM compression, SVD, low-rank approximation, cross-layer parameter sharing, post-training compression, SVD-LLM, ICLR 2025">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jingcun Wang, Yu-Guang Chen, Ing-Chao Lin, Bing Li, Grace Li Zhang">
+  <title>Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression (ICLR 2025)</title>
+  <link rel="canonical" href="https://tuda-hwai.github.io/Basis_Sharing/">
+
+  <!-- Google Scholar / Highwire tags -->
+  <meta name="citation_title" content="Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression">
+  <meta name="citation_author" content="Wang, Jingcun">
+  <meta name="citation_author" content="Chen, Yu-Guang">
+  <meta name="citation_author" content="Lin, Ing-Chao">
+  <meta name="citation_author" content="Li, Bing">
+  <meta name="citation_author" content="Zhang, Grace Li">
+  <meta name="citation_publication_date" content="2025">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2025)">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2410.03765">
+  <meta name="citation_abstract_html_url" content="https://tuda-hwai.github.io/Basis_Sharing/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://tuda-hwai.github.io/Basis_Sharing/#paper",
+        "url": "https://tuda-hwai.github.io/Basis_Sharing/",
+        "headline": "Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression",
+        "name": "Basis Sharing: Cross-Layer Parameter Sharing for Large Language Model Compression",
+        "author": [
+          {"@type": "Person", "name": "Jingcun Wang", "affiliation": "Technische Universität Darmstadt"},
+          {"@type": "Person", "name": "Yu-Guang Chen", "affiliation": "National Central University"},
+          {"@type": "Person", "name": "Ing-Chao Lin", "affiliation": "National Cheng Kung University"},
+          {"@type": "Person", "name": "Bing Li", "affiliation": "University of Siegen"},
+          {"@type": "Person", "name": "Grace Li Zhang", "affiliation": "Technische Universität Darmstadt"}
+        ],
+        "datePublished": "2025",
+        "description": "Post-training compression of large language models in which weight matrices from different layers share a common set of SVD basis vectors while keeping layer-specific coefficients. Evaluated at 20-50% compression without fine-tuning on LLaMA, LLaMA2, OPT, Mistral and GPT-2.",
+        "keywords": ["LLM compression", "SVD", "low-rank approximation", "cross-layer parameter sharing", "weight sharing", "post-training compression", "model compression without fine-tuning"],
+        "sameAs": [
+          "https://arxiv.org/abs/2410.03765",
+          "https://proceedings.iclr.cc/paper_files/paper/2025/hash/238c98450b1d9e8055f94d22f303bb57-Abstract-Conference.html",
+          "https://iclr.cc/virtual/2025/poster/28800"
+        ],
+        "identifier": {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2410.03765"}
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Basis_Sharing",
+        "codeRepository": "https://github.com/TUDa-HWAI/Basis_Sharing",
+        "citation": {"@id": "https://tuda-hwai.github.io/Basis_Sharing/#paper"}
+      }
+    ]
+  }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/js/main.js"></script>
+</head>
+<body>
+
+  <!-- ================================================================ HERO -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container page-container has-text-centered">
+        <h1 class="publication-title">
+          <span class="gradient-word">Basis Sharing</span>: Cross-Layer Parameter Sharing for Large Language Model Compression
+        </h1>
+        <div class="venue-line">ICLR 2025</div>
+
+        <div class="publication-authors">
+          <span class="author-block">Jingcun Wang<sup>1</sup>,</span>
+          <span class="author-block">Yu-Guang Chen<sup>2</sup>,</span>
+          <span class="author-block">Ing-Chao Lin<sup>3</sup>,</span>
+          <span class="author-block"><a href="https://www.tu-ilmenau.de/unionline/en/people/newly-appointed/details/prof-dr-ing-bing-li-1763" target="_blank" rel="noopener">Bing Li</a><sup>4</sup>,</span>
+          <span class="author-block"><a href="https://www.etit.tu-darmstadt.de/hwai/team_hwai/team_details_137024.en.jsp" target="_blank" rel="noopener">Grace Li Zhang</a><sup>1</sup></span>
+        </div>
+        <div class="publication-affiliations">
+          <span class="author-block"><sup>1</sup>Technische Universität Darmstadt,</span>
+          <span class="author-block"><sup>2</sup>National Central University,</span>
+          <span class="author-block"><sup>3</sup>National Cheng Kung University,</span>
+          <span class="author-block"><sup>4</sup>University of Siegen</span>
+        </div>
+
+        <div class="link-row">
+          <span class="link-block">
+            <a href="https://arxiv.org/pdf/2410.03765" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v5h1.4v-1.6h.7c1.2 0 2-.6 2-1.7S11.3 13 10.1 13H8zm1.4 1.1h.6c.4 0 .7.2.7.6s-.3.6-.7.6h-.6v-1.2zM12.6 13v5h1.8c1.6 0 2.5-1 2.5-2.5S16 13 14.4 13h-1.8zm1.4 1.2h.3c.8 0 1.2.5 1.2 1.3s-.4 1.3-1.2 1.3H14v-2.6z" fill="currentColor"/></svg>
+              <span>Paper</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://github.com/TUDa-HWAI/Basis_Sharing" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z" fill="currentColor"/></svg>
+              <span>Code</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://arxiv.org/abs/2410.03765" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.2 4 3.3 5-3.6 5h2.3l2.5-3.6 2.4 3.6h2.4l-3.6-5.1L16.2 7h-2.3l-2.2 3.3L9.5 7H7.2z" fill="currentColor"/></svg>
+              <span>arXiv</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/238c98450b1d9e8055f94d22f303bb57-Abstract-Conference.html" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4l-3.4 3.4a1 1 0 0 1-1.4 0zM7.8 20a4 4 0 0 1-2.8-6.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2 2 0 0 0 2.8 2.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1A4 4 0 0 1 7.8 20zm8.4-7.3a1 1 0 0 1-.7-1.7l2.1-2.1a2 2 0 0 0-2.8-2.8l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4 4 0 1 1 5.6 5.6l-2.1 2.1a1 1 0 0 1-.7.3z" fill="currentColor"/></svg>
+              <span>ICLR</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="#BibTeX" class="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3z" fill="currentColor"/></svg>
+              <span>BibTeX</span>
+            </a>
+          </span>
+        </div>
+
+        <p class="hero-subtitle">
+          Basis Sharing makes a pretrained LLM smaller <strong>without fine-tuning</strong>: instead of compressing every layer on its own with SVD,
+          several layers <strong>share one set of basis vectors</strong> and each layer keeps only its own coefficients.
+        </p>
+        <p class="hero-subtitle" style="margin-top: 0.8rem;">
+          At the same compression ratio, perplexity drops by <strong>up to 25%</strong> and reasoning accuracy rises by <strong>up to 4%</strong> compared with state-of-the-art SVD-based methods.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TEASER -->
+  <section class="hero teaser">
+    <div class="hero-body teaser-body">
+      <div class="container wide-container">
+        <div class="teaser-grid">
+          <figure class="teaser-card">
+            <div class="teaser-label"><span class="dot dot-red"></span>(a) Per-layer SVD compression</div>
+            <img src="static/images/fig_per_layer_svd.svg" alt="Per-layer SVD: layer i and layer i+1 each store their own pair of factor matrices U and V" class="main-figure">
+          </figure>
+          <figure class="teaser-card teaser-card-ours">
+            <div class="teaser-label"><span class="dot dot-green"></span>(b) Basis Sharing: one basis, per-layer coefficients</div>
+            <img src="static/images/fig_basis_sharing.svg" alt="Basis Sharing: layer i and layer i+1 use the same basis B and keep only their own coefficients C" class="main-figure">
+          </figure>
+        </div>
+        <p class="caption-text teaser-caption">
+          <strong>(a)</strong> SVD-based methods such as ASVD, FWSVD and SVD-LLM factorise each weight matrix separately, so every layer stores its own factors.
+          <strong>(b)</strong> Basis Sharing writes the weight matrices of several layers as combinations of a <strong>shared basis</strong> <i>B</i>,
+          and each layer keeps only its coefficients <i>C</i>. Schematic illustration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ HIGHLIGHTS -->
+  <section class="section soft-section section-spacious">
+    <div class="container page-container">
+      <h2 class="title has-text-centered">Highlights</h2>
+      <div class="highlights-shell">
+        <div class="highlights-grid">
+          <div class="highlight-card card-rose">
+            <div class="highlight-topline">Problem</div>
+            <div class="highlight-title">Per-layer SVD leaves savings unused</div>
+            <div class="highlight-text">
+              SVD-based LLM compression treats every layer on its own, and quality drops quickly at <strong>high compression ratios</strong>,
+              although weight matrices in different layers are often similar.
+            </div>
+          </div>
+          <div class="highlight-card card-blue">
+            <div class="highlight-topline">Idea</div>
+            <div class="highlight-title">Share a basis across layers</div>
+            <div class="highlight-text">
+              Weight matrices of different layers are represented as <strong>linear combinations of shared basis vectors</strong>,
+              with <strong>unique coefficients</strong> per layer.
+            </div>
+          </div>
+          <div class="highlight-card card-cyan">
+            <div class="highlight-topline">Design</div>
+            <div class="highlight-title">Share only where it is safe</div>
+            <div class="highlight-text">
+              The types of weight matrices and the layers to share are chosen by the <strong>compression error</strong> that sharing introduces;
+              the rest are compressed with per-layer SVD.
+            </div>
+          </div>
+          <div class="highlight-card card-lilac">
+            <div class="highlight-topline">Results</div>
+            <div class="highlight-title">Strongest at high compression</div>
+            <div class="highlight-text">
+              Without fine-tuning at <strong>20&ndash;50%</strong> compression, Basis Sharing beats SVD-based baselines on generation and reasoning,
+              and runs at <strong>1.57&times;</strong> the dense throughput at 50% compression.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ OVERVIEW -->
+  <!-- You can replace this overview with the paper's abstract. -->
+  <section class="section section-spacious">
+    <div class="container page-container narrow">
+      <h2 class="title has-text-centered">Overview</h2>
+      <div class="feature-box overview-box">
+        <p>
+          Large language models need a lot of memory just to store their weights, which makes them hard to deploy on a single GPU or on smaller hardware.
+          Low-rank compression with singular value decomposition (SVD) is a popular post-training fix because it needs no special hardware.
+          Existing SVD-based methods, however, compress the weight matrix of each layer individually and miss the redundancy <em>between</em> layers.
+        </p>
+        <p>
+          <strong>Basis Sharing</strong> exploits that redundancy. Weight matrices of the same type in different layers are represented with a shared set of
+          basis vectors and layer-specific coefficients. The paper examines which types of weight matrices and which layers can share a basis without a large
+          compression error, and applies sharing only there. Across LLaMA, OPT, Mistral and GPT-2 models, Basis Sharing outperforms state-of-the-art
+          SVD-based compression and parameter-sharing approaches, especially at large compression ratios.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ METHOD -->
+  <section class="section soft-section section-spacious" id="method">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Method</span>
+        <h2 class="title">Shared Basis, Layer-Specific Coefficients</h2>
+        <p class="section-intro">
+          Basis Sharing is applied to a pretrained model after training. It needs no retraining, and LoRA fine-tuning can be added on top.
+        </p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Group layers</div>
+          <div class="step-text">
+            Weight matrices of the same type (for example the query projection) from several layers are considered together instead of one layer at a time.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Decompose with a shared basis</div>
+          <div class="step-text">
+            SVD yields one set of basis vectors for the group. Each layer's matrix is approximated as that <strong>shared basis</strong> times its
+            <strong>own coefficients</strong>, so the basis is stored once.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Select what to share</div>
+          <div class="step-text">
+            Sharing is kept only for the matrix types and layers where it adds little compression error;
+            the remaining matrices are compressed with ordinary per-layer SVD.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ RESULTS -->
+  <section class="section section-spacious" id="results">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Results</span>
+        <h2 class="title">Better Than Per-Layer SVD, Especially at High Compression</h2>
+        <p class="section-intro">
+          Evaluated on LLaMA-7B, LLaMA-13B, LLaMA-30B, LLaMA2-7B, OPT-6.7B, Mistral-7B and GPT-2 at compression ratios from 20% to 50%,
+          without fine-tuning, against SVD, FWSVD, ASVD and SVD-LLM.
+        </p>
+      </div>
+      <div class="results-shell">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-value">&minus;25%</div><div class="stat-label">perplexity on generation tasks (up to), vs. SVD-based methods at the same compression ratio</div></div>
+          <div class="stat-card"><div class="stat-value">+4%</div><div class="stat-label">accuracy on downstream reasoning tasks (up to), at the same compression ratio</div></div>
+          <div class="stat-card"><div class="stat-value">1.57&times;</div><div class="stat-label">throughput of the dense LLaMA-7B at 50% compression on a single A100 GPU</div></div>
+        </div>
+        <div class="table-wrap">
+          <table class="results-table single-head">
+            <thead>
+              <tr><th>Compression ratio</th><th class="num">SVD</th><th class="num">FWSVD</th><th class="num">ASVD</th><th class="num">SVD-LLM</th><th class="num">Basis Sharing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>20%</td><td class="num">20,061</td><td class="num">1,727</td><td class="num">11.14</td><td class="num second">7.94</td><td class="num best">7.74</td></tr>
+              <tr><td>30%</td><td class="num">13,103</td><td class="num">20,127</td><td class="num">51</td><td class="num second">9.56</td><td class="num best">9.25</td></tr>
+              <tr><td>40%</td><td class="num">52,489</td><td class="num">18,156</td><td class="num">1,407</td><td class="num second">13.11</td><td class="num best">12.39</td></tr>
+              <tr><td>50%</td><td class="num">131,715</td><td class="num">24,391</td><td class="num">15,358</td><td class="num second">23.97</td><td class="num best">19.99</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          WikiText-2 perplexity (lower is better) of LLaMA-7B without fine-tuning, from Table 1 of the paper.
+          <strong>Bold</strong> = best, <span class="u">underline</span> = second best. See the paper for the other models, datasets and LoRA results.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ FAQ -->
+  <section class="section soft-section section-spacious" id="faq">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">FAQ</span>
+        <h2 class="title">Questions This Paper Answers</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <p class="faq-q">How can I compress an LLM without retraining or fine-tuning it?</p>
+          <p class="faq-a">Post-training low-rank (SVD) compression is one option. Basis Sharing extends it across layers and stays competitive up to 50% compression with no fine-tuning.</p>
+        </div>
+        <div class="faq-card">
+          <p class="faq-q">Can transformer layers share weights after training?</p>
+          <p class="faq-a">Partly. Sharing a common SVD basis while keeping per-layer coefficients works well for some types of weight matrices and not for others; the paper reports which ones.</p>
+        </div>
+        <div class="faq-card">
+          <p class="faq-q">How does cross-layer sharing compare with per-layer methods such as SVD-LLM?</p>
+          <p class="faq-a">Under equal compression ratios, Basis Sharing gives lower perplexity than SVD-LLM, ASVD and FWSVD, with the largest gains at high compression ratios.</p>
+        </div>
+        <div class="faq-card cite-card">
+          <p class="faq-q">Cite this paper if you&hellip;</p>
+          <ul class="cite-list">
+            <li>compress LLM weights with low-rank or SVD-based methods and need a cross-layer baseline;</li>
+            <li>work on parameter sharing or weight tying across transformer layers;</li>
+            <li>need post-training LLM compression without fine-tuning.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ BIBTEX -->
+  <section class="section section-spacious" id="BibTeX">
+    <div class="container page-container narrow">
+      <h2 class="title has-text-centered">BibTeX</h2>
+      <div class="figure-frame bibtex-frame">
+        <button type="button" class="copy-btn" id="copy-bibtex">Copy</button>
+<pre><code id="bibtex">@inproceedings{wang2025basis,
+  title     = {Basis Sharing: Cross-Layer Parameter Sharing for Large Language
+               Model Compression},
+  author    = {Wang, Jingcun and Chen, Yu-Guang and Lin, Ing-Chao and
+               Li, Bing and Zhang, Grace Li},
+  booktitle = {The Thirteenth International Conference on Learning
+               Representations (ICLR)},
+  year      = {2025}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ RELATED -->
+  <section class="section soft-section section-spacious" id="related">
+    <div class="container page-container">
+      <h2 class="title has-text-centered">More from HWAI</h2>
+      <div class="related-grid cols-4">
+        <a class="related-card" href="../CompressKV/">
+          <div class="related-venue">SuRE'26 &middot; 2026</div>
+          <div class="related-title">CompressKV</div>
+          <div class="related-text">KV-cache compression for long-context LLMs with semantic retrieval heads.</div>
+        </a>
+        <a class="related-card" href="../Class-Aware-Pruning/">
+          <div class="related-venue">DATE 2024</div>
+          <div class="related-title">Class-Aware Pruning</div>
+          <div class="related-text">Structured filter pruning for CNNs based on how many classes a filter serves.</div>
+        </a>
+        <a class="related-card" href="../NN2Logic/">
+          <div class="related-venue">DATE 2026</div>
+          <div class="related-title">NN2Logic</div>
+          <div class="related-text">Converting neural networks into if/else logic for faster CPU inference at the edge.</div>
+        </a>
+        <a class="related-card" href="../DeclareViT/">
+          <div class="related-venue">arXiv 2026</div>
+          <div class="related-title">DeclareViT</div>
+          <div class="related-text">Read-only exit queries for efficient early-exit Vision Transformers.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container page-container">
+      <!-- Optional: add the paper's acknowledgments here, e.g.
+      <p class="acknowledgments"><strong>Acknowledgments.</strong> ...</p> -->
+      <p>
+        Website design adapted from the <a href="https://visinf.github.io/INSID3/">INSID3</a> and
+        <a href="https://nerfies.github.io/">Nerfies</a> project pages.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

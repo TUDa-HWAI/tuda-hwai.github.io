@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="'Google Sans','Noto Sans',Helvetica,Arial,sans-serif" role="img" aria-label="SkimPrefill: a small hybrid selector reads the input up to an early layer, one attention head ranks images and paragraphs, and only the top units go to the target model">
+  <style>
+    .t { font-size: 12.5px; fill: #667085; }
+    .box { font-size: 13.5px; font-weight: 700; fill: #22314d; }
+    .good { font-size: 12.5px; font-weight: 700; fill: #2f8a47; }
+  </style>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8a9ab5"/></marker>
+    <marker id="gg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3aa655"/></marker>
+    <g id="img"><rect width="40" height="28" rx="5" fill="#e8eefb" stroke="#8aa4d6" stroke-width="1.3"/><polyline points="5,23 14,13 21,19 27,12 35,23" fill="none" stroke="#8aa4d6" stroke-width="1.6"/><circle cx="30" cy="8" r="2.6" fill="#8aa4d6"/></g>
+    <g id="par"><rect width="40" height="28" rx="5" fill="#ffffff" stroke="#c0cadb" stroke-width="1.3"/><line x1="6" y1="8" x2="34" y2="8" stroke="#c0cadb" stroke-width="2"/><line x1="6" y1="14" x2="34" y2="14" stroke="#c0cadb" stroke-width="2"/><line x1="6" y1="20" x2="26" y2="20" stroke="#c0cadb" stroke-width="2"/></g>
+    <g id="imgk"><rect width="40" height="28" rx="5" fill="#cfe0fa" stroke="#2a78d6" stroke-width="2"/><polyline points="5,23 14,13 21,19 27,12 35,23" fill="none" stroke="#2a78d6" stroke-width="1.6"/><circle cx="30" cy="8" r="2.6" fill="#2a78d6"/></g>
+    <g id="park"><rect width="40" height="28" rx="5" fill="#cfe0fa" stroke="#2a78d6" stroke-width="2"/><line x1="6" y1="8" x2="34" y2="8" stroke="#2a78d6" stroke-width="2"/><line x1="6" y1="14" x2="34" y2="14" stroke="#2a78d6" stroke-width="2"/><line x1="6" y1="20" x2="26" y2="20" stroke="#2a78d6" stroke-width="2"/></g>
+  </defs>
+  <rect width="560" height="330" fill="#ffffff"/>
+
+  <text x="280" y="16" text-anchor="middle" class="t">same input; the selector sees images at half resolution</text>
+  <use href="#img" x="30"  y="26"/><use href="#par" x="80"  y="26"/><use href="#img" x="130" y="26"/><use href="#img" x="180" y="26"/><use href="#par" x="230" y="26"/>
+  <use href="#img" x="280" y="26"/><use href="#par" x="330" y="26"/><use href="#img" x="380" y="26"/><use href="#par" x="430" y="26"/><use href="#img" x="480" y="26"/>
+
+  <line x1="280" y1="58" x2="280" y2="84" stroke="#3aa655" stroke-width="1.8" marker-end="url(#gg)"/>
+  <rect x="90" y="86" width="380" height="54" rx="16" fill="#f2fbf4" stroke="#a9dcb6"/>
+  <text x="280" y="108" text-anchor="middle" class="box">selector: small hybrid model (Qwen3.5-0.8B)</text>
+  <text x="280" y="127" text-anchor="middle" class="box">reads the whole input, stops at an early layer</text>
+  <text x="280" y="160" text-anchor="middle" class="good">one attention head ranks every image and paragraph</text>
+
+  <line x1="280" y1="168" x2="280" y2="186" stroke="#8a9ab5" stroke-width="1.6" marker-end="url(#g)"/>
+  <g opacity="0.35">
+    <use href="#img" x="30" y="190"/><use href="#par" x="80" y="190"/><use href="#par" x="230" y="190"/>
+    <use href="#img" x="180" y="190"/><use href="#img" x="280" y="190"/><use href="#par" x="430" y="190"/><use href="#img" x="480" y="190"/>
+  </g>
+  <use href="#imgk" x="130" y="190"/><use href="#park" x="330" y="190"/><use href="#imgk" x="380" y="190"/>
+
+  <line x1="280" y1="222" x2="280" y2="238" stroke="#8a9ab5" stroke-width="1.6" marker-end="url(#g)"/>
+  <rect x="130" y="240" width="300" height="40" rx="14" fill="#eef4fd" stroke="#7fa6dc"/>
+  <text x="280" y="265" text-anchor="middle" class="box">target VLM: prefill on the top units only</text>
+  <text x="280" y="310" text-anchor="middle" class="t">Whole units kept as an ordinary, shorter prompt; one untrained selector for all targets.</text>
+</svg>

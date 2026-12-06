@@ -22,12 +22,10 @@
   <section class="hero">
     <div class="hero-body">
       <div class="container page-container has-text-centered">
-        <div class="method-name"><span class="gradient-word">SkimPrefill</span></div>
         <h1 class="publication-title">
-          Let a Small Model Read First:<br>
-          Faster Prefill for Long Interleaved <span class="nowrap">Image-Text Inputs</span>
+          <span class="gradient-word">SkimPrefill</span>: Let a Small Model Read First
         </h1>
-        <div class="venue-line">Under review</div>
+        <div class="publication-subtitle">Faster Prefill for Long Interleaved <span class="nowrap">Image-Text Inputs</span></div>
         <div class="publication-authors">
           <span class="author-block"><a href="mailto:xiaolin.lin@tu-darmstadt.de">Xiaolin Lin</a><sup>1</sup>,</span>
           <span class="author-block"><a href="mailto:kcw@cs.nycu.edu.tw">Kai-Chiang Wu</a><sup>2</sup>,</span>
@@ -67,14 +65,11 @@
         </div>
         <p class="hero-subtitle">
           On long documents and image collections, a vision-language model spends most of the wait for its first token on the prefill.
-          <strong>SkimPrefill</strong> lets a <strong>small hybrid model read the input first</strong>, up to an early layer, ranks every image and paragraph with
+          <strong>SkimPrefill</strong> lets a <strong>small hybrid model read the input first</strong>, ranks every image and paragraph with
           <strong>one of its attention heads</strong>, and gives the target only the top units, as an ordinary, shorter prompt.
         </p>
-        <p class="hero-subtitle hero-subtitle-2">
-          With <span data-fill="budget"></span> of the input tokens kept, it speeds up the prefill of Qwen3.5-9B, Gemma-4-12B and Qwen3-VL-32B by
-          <strong><span data-fill="speedups"></span></strong> on MMLongBench at 128K tokens, and their average accuracy rises
-          (<span data-fill="acc_moves"></span>).
-        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+        <p class="hero-stats-note">MMLongBench at 128K tokens with <span data-fill="budget"></span> of the input tokens kept; speedup of the time to first token, selector included; average accuracy of the full input → SkimPrefill.</p>
       </div>
     </div>
   </section>
@@ -83,15 +78,24 @@
   <section class="hero teaser">
     <div class="hero-body teaser-body">
       <div class="container page-container">
-        <figure class="teaser-card teaser-single">
-          <div class="teaser-label"><span class="dot dot-green"></span>A small model finds the evidence almost as well as a large one, in less time</div>
-          <img src="static/images/fig1_finding.svg" alt="Bar charts for four models: how often one head of the best layer ranks a needle image among the top 10% of images, and the time to run the model up to that layer. Qwen3.5-0.8B at half resolution reaches 83% in 1.30 seconds; Qwen3.5-9B reaches 96% in 3.52 seconds; Gemma-4-12B 78% in 21.36 seconds." class="main-figure">
+        <figure class="teaser-card finding-card">
+          <div class="finding-head">
+            <div class="teaser-label"><span class="dot dot-green"></span>A small model finds the evidence almost as well as a large one, in less time</div>
+            <div class="segmented" id="finding-view" role="group" aria-label="Figure view">
+              <button type="button" data-view="chart" aria-pressed="true">Chart</button>
+              <button type="button" data-view="paper" aria-pressed="false">Paper figure</button>
+            </div>
+          </div>
+          <div class="finding-chart" id="finding-chart"></div>
+          <div class="finding-paper" id="finding-paper" hidden>
+            <img src="static/images/fig1_finding.svg" alt="Bar charts for four models: how often one head of the best layer ranks a needle image among the top 10% of images, and the time to run the model up to that layer. Qwen3.5-0.8B at half resolution reaches 83% in 1.30 seconds; Qwen3.5-9B reaches 96% in 3.52 seconds; Gemma-4-12B 78% in 21.36 seconds." class="main-figure">
+          </div>
         </figure>
         <p class="caption-text teaser-caption">
-          <strong>Figure 1 of the paper.</strong> How well and how fast a model finds the evidence, on <span data-fill="finding_n"></span> MM-NIAH questions outside the test set.
-          One head of one layer scores the images of a question. <em>Needle in top 10%</em>: at a budget of about 10% of the images, how often the images ranked highest
-          by the head include a needle, an image that holds the answer (best head of the best layer). <em>Time</em>: running the model up to that layer, preprocessing included.
-          Full and half: image resolution; L7: layer 7. SkimPrefill uses Qwen3.5-0.8B at half resolution.
+          <strong>Figure 1 of the paper</strong>, on <span data-fill="finding_n"></span> MM-NIAH questions outside the test set.
+          One attention head of the best layer scores the images of a question. <em>Needle in top 10%</em>: how often the images it ranks highest
+          (about 10% of them) include an image that holds the answer. <em>Time</em>: running the model up to that layer, preprocessing included.
+          SkimPrefill uses Qwen3.5-0.8B at half resolution.
         </p>
       </div>
     </div>

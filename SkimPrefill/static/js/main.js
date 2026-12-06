@@ -776,6 +776,54 @@
     document.getElementById('analysis-list').replaceChildren(...rows);
   }
 
+  // ---------------------------------------------------------------- hero numbers and Figure 1 (drawn on the page)
+  function renderHero() {
+    document.getElementById('hero-stats').replaceChildren(...TARGETS.map((t) => {
+      const s = row(t, 'SkimPrefill'), f = row(t, 'Full input');
+      return el('div', { class: 'hero-stat' }, [
+        el('div', { class: 'hero-stat-big', text: fx(s.speedup) }),
+        el('div', { class: 'hero-stat-label', text: 'faster prefill' }),
+        el('div', { class: 'hero-stat-target', text: t }),
+        el('div', { class: 'hero-stat-sub' }, [el('span', { class: 'acc-word', text: 'accuracy ' }), `${f1(f.avg)} → ${f1(s.avg)}`]),
+      ]);
+    }));
+  }
+
+  // Figure 1 of the paper: for each model, the best head of the best layer at full and half image resolution.
+  // Colours follow the paper's figure: the selector (Qwen3.5-0.8B) green, the other models greys and blue-grey.
+  const FIND_COLOR = { 'Qwen3.5-0.8B': ['#2E7D4F', '#7FB894'], 'Qwen3.5-9B': ['#3a3f4b', '#9aa0aa'],
+    'Qwen3-VL-2B': ['#7d8390', '#c3c7cf'], 'Gemma-4-12B': ['#4f6f9f', '#a5b8d4'] };
+  const TIME_CAP = 4;  // seconds; longer bars are cut and marked
+  function renderFinding() {
+    const F = D.finding;
+    const head = el('div', { class: 'fg fc-head' }, [el('div'), el('div', { class: 'fr' }, [
+      el('div'), el('span', { text: 'Needle in top 10% of the images' }), el('span', { text: 'Time to that layer' })])]);
+    const groups = F.models.map((m) => el('div', { class: 'fg' }, [
+      el('div', { class: 'fg-model', style: `color:${FIND_COLOR[m.name][0]}` }, [m.name, el('small', { text: `${m.layers} layers` })]),
+      el('div', { class: 'fg-rows' }, ['full', 'half'].map((res, k) => {
+        const v = m[res], ours = m.name === 'Qwen3.5-0.8B' && res === 'half';
+        const col = FIND_COLOR[m.name][k];
+        const capped = v.time > TIME_CAP;
+        const tip = [`${m.name}, ${res} resolution, layer ${v.layer}`, `needle in top 10%: ${Math.round(v.recall)}%`, `time: ${fs(v.time)}`];
+        const r = el('div', { class: 'fr' + (ours ? ' ours' : '') }, [
+          el('div', { class: 'fr-var' }, [`${res}, L${v.layer}`, ours ? el('span', { class: 'fr-tag', text: 'SkimPrefill' }) : null]),
+          el('div', { class: 'fbar-track' }, el('div', { class: 'fbar-fill', style: `width:${v.recall}%;background:${col}` })),
+          el('div', { class: 'fr-val', text: Math.round(v.recall) + '%' }),
+          el('div', { class: 'fbar-track' }, el('div', { class: 'fbar-fill' + (capped ? ' capped' : ''), style: `width:${Math.min(v.time / TIME_CAP, 1) * 100}%;background:${col}` })),
+          el('div', { class: 'fr-val', text: fs(v.time) }),
+        ]);
+        r.addEventListener('pointermove', (e) => showTooltip(e, tip));
+        r.addEventListener('pointerleave', hideTooltip);
+        return r;
+      })),
+    ]));
+    document.getElementById('finding-chart').replaceChildren(head, ...groups);
+    bindSegmented('finding-view', 'view', (v) => {
+      document.getElementById('finding-chart').hidden = v !== 'chart';
+      document.getElementById('finding-paper').hidden = v !== 'paper';
+    });
+  }
+
   // ---------------------------------------------------------------- BibTeX and arXiv links
   function fillArxiv() {
     const ax = D.arxiv;
@@ -810,6 +858,8 @@
   function start() {
     fillFacts();
     fillArxiv();
+    renderHero();
+    renderFinding();
     renderObservations();
     renderMain(bindSegmented('main-target', 'target', renderMain));
     renderSpeed(bindSegmented('speed-target', 'target', renderSpeed));

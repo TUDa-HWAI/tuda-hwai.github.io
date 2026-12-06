@@ -191,3 +191,57 @@
 @media screen and (max-width: 560px) {
   pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+/* ------------------------------------------------------------------ hero, 12-06: name in the title as on the other HWAI pages */
+.publication-title .gradient-word { padding-right: 0.02em; }
+.publication-subtitle {
+  font-size: clamp(1.2rem, 2.3vw, 1.85rem); font-weight: 500; line-height: 1.3; color: #3b4658;
+  max-width: 900px; margin: -0.2rem auto 1.3rem; letter-spacing: -0.01em;
+}
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; max-width: 780px; margin: 1.5rem auto 0.6rem; }
+.hero-stat {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+  padding: 0.95rem 0.7rem 0.9rem;
+}
+.hero-stat-big { font-size: 2.2rem; font-weight: 800; line-height: 1.05; color: #4c63e0; font-variant-numeric: tabular-nums; }
+.hero-stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+.hero-stat-target { font-size: 0.98rem; font-weight: 700; color: var(--heading); margin-top: 0.45rem; }
+.hero-stat-sub { font-size: 0.85rem; color: #5d6a7b; margin-top: 0.1rem; font-variant-numeric: tabular-nums; }
+.hero-stats-note { font-size: 0.82rem; color: var(--muted); max-width: 780px; margin: 0.3rem auto 0; line-height: 1.5; }
+@media screen and (max-width: 560px) {
+  .hero-stats { gap: 0.5rem; }
+  .hero-stat { padding: 0.75rem 0.35rem; border-radius: 14px; }
+  .hero-stat-big { font-size: 1.6rem; }
+  .hero-stat-target { font-size: 0.85rem; }
+  .hero-stat-sub { font-size: 0.75rem; }
+  .hero-stat-sub .acc-word { display: block; }
+}
+
+/* ------------------------------------------------------------------ teaser: Figure 1 drawn on the page */
+.finding-card { max-width: 920px; margin: 0 auto; }
+.finding-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.6rem; }
+.finding-head .teaser-label { margin: 0; }
+.finding-paper img { display: block; margin: 0 auto; width: 100%; max-width: 760px; height: auto; }
+.fg { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.4rem 0.9rem; align-items: center; padding: 0.5rem 0.4rem; border-top: 1px solid #eef1f6; }
+.fg.fc-head { border-top: 0; padding-top: 0; padding-bottom: 0.2rem; font-size: 0.82rem; font-weight: 700; color: #3b4658; }
+.fg-model { font-weight: 800; color: var(--heading); font-size: 1rem; line-height: 1.25; }
+.fg-model small { display: block; font-weight: 500; font-size: 0.8rem; color: var(--muted); }
+.fg-rows { display: grid; gap: 0.3rem; }
+.fr { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) 2.9rem minmax(0, 1fr) 4.1rem; gap: 0.55rem; align-items: center; font-size: 0.86rem; color: #3b4658; border-radius: 8px; padding: 0.12rem 0.3rem; }
+.fr.ours { background: var(--ours-tint); font-weight: 700; color: var(--heading); }
+.fr-var { white-space: nowrap; }
+.fr-tag { display: inline-block; margin-left: 0.3rem; padding: 0 0.4rem; border-radius: 999px; background: var(--c-ours); color: #fff; font-size: 0.7rem; font-weight: 700; vertical-align: 1px; }
+.fbar-track { position: relative; height: 14px; background: #eef2f8; border-radius: 0 4px 4px 0; }
+.fbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+.fbar-fill.capped::after { content: ""; position: absolute; right: 12px; top: -3px; bottom: -3px; width: 5px; background: #fff; transform: skewX(-22deg); }
+.fr-val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fc-head .fr { padding-top: 0; padding-bottom: 0; font-size: 0.82rem; }
+.fc-head .fr span { grid-column: span 2; }
+@media screen and (max-width: 900px) {
+  .fg { grid-template-columns: 1fr; gap: 0.2rem; }
+  .fg.fc-head > div:first-child { display: none; }
+}
+@media screen and (max-width: 640px) {
+  .fr { grid-template-columns: 4.3rem minmax(0, 1fr) 2.5rem minmax(0, 1fr) 3.5rem; gap: 0.35rem; font-size: 0.78rem; padding: 0.1rem 0.15rem; }
+  .fr-tag { display: none; }
+}

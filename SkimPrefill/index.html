@@ -2,56 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="SkimPrefill speeds up the prefill of vision-language models on long interleaved image-text inputs: a small hybrid selector (Qwen3.5-0.8B) reads the input up to an early layer and one attention head picks the images and paragraphs the target needs. With 10% of the input tokens kept, prefill is 3.7×, 11.6× and 8.2× faster on Qwen3.5-9B, Gemma-4-12B and Qwen3-VL-32B while average accuracy is maintained.">
-  <meta name="keywords" content="SkimPrefill, prefill acceleration, time to first token, vision-language models, VLM, long-context, interleaved image-text, token pruning, MMLongBench, Qwen3-VL, Gemma-4">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="SkimPrefill: a small hybrid model reads a long interleaved image-text input first and gives the target only the whole images and paragraphs that one of its attention heads ranks highest.">
   <meta name="author" content="Xiaolin Lin, Kai-Chiang Wu, Bing Li, Grace Li Zhang">
-  <title>SkimPrefill | Let a Small Model Read First: Faster Prefill for Long Interleaved Image-Text Inputs</title>
-  <link rel="canonical" href="https://tuda-hwai.github.io/SkimPrefill/">
-
-  <!-- Google Scholar / Highwire tags -->
-  <meta name="citation_title" content="Let a Small Model Read First: Faster Prefill for Long Interleaved Image-Text Inputs">
-  <meta name="citation_author" content="Lin, Xiaolin">
-  <meta name="citation_author" content="Wu, Kai-Chiang">
-  <meta name="citation_author" content="Li, Bing">
-  <meta name="citation_author" content="Zhang, Grace Li">
-  <meta name="citation_publication_date" content="2026/11/18">
-  <meta name="citation_technical_report_institution" content="arXiv">
-  <meta name="citation_technical_report_number" content="arXiv:2611.24431">
-  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.24431">
-  <meta name="citation_abstract_html_url" content="https://tuda-hwai.github.io/SkimPrefill/">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ScholarlyArticle",
-        "@id": "https://tuda-hwai.github.io/SkimPrefill/#paper",
-        "url": "https://tuda-hwai.github.io/SkimPrefill/",
-        "headline": "Let a Small Model Read First: Faster Prefill for Long Interleaved Image-Text Inputs",
-        "name": "Let a Small Model Read First: Faster Prefill for Long Interleaved Image-Text Inputs",
-        "alternateName": "SkimPrefill",
-        "author": [
-          {"@type": "Person", "name": "Xiaolin Lin", "affiliation": "Technische Universität Darmstadt"},
-          {"@type": "Person", "name": "Kai-Chiang Wu", "affiliation": "National Yang Ming Chiao Tung University"},
-          {"@type": "Person", "name": "Bing Li", "affiliation": "Technische Universität Ilmenau"},
-          {"@type": "Person", "name": "Grace Li Zhang", "affiliation": "Technische Universität Darmstadt"}
-        ],
-        "datePublished": "2026-11-18",
-        "description": "Prefill acceleration for vision-language models on long interleaved image-text inputs. A small hybrid selector model reads the whole input up to an early layer, with images at half resolution; one attention head ranks every image and paragraph, and the top units are passed to the target model as a shorter prompt. Evaluated on MMLongBench with Qwen3.5-9B, Gemma-4-12B and Qwen3-VL-32B.",
-        "keywords": ["prefill acceleration", "time to first token", "vision-language models", "long-context inference", "interleaved image-text input", "token pruning", "input selection", "MMLongBench"],
-        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "sameAs": ["https://arxiv.org/abs/2611.24431"],
-        "identifier": {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2611.24431"}
-      }
-    ]
-  }
-  </script>
+  <title>Let a Small Model Read First: Faster Prefill for Long Interleaved Image-Text Inputs</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/skim.css">
+  <link rel="stylesheet" href="./static/css/related.css">
+  <script defer src="./static/js/data.js"></script>
   <script defer src="./static/js/main.js"></script>
+  <script defer src="./static/js/method_anim.js"></script>
 </head>
 <body>
 
@@ -59,42 +22,41 @@
   <section class="hero">
     <div class="hero-body">
       <div class="container page-container has-text-centered">
+        <div class="method-name"><span class="gradient-word">SkimPrefill</span></div>
         <h1 class="publication-title">
-          <span class="gradient-word">Let a Small Model Read First</span>: Faster Prefill for Long Interleaved Image-Text Inputs
+          Let a Small Model Read First:<br>
+          Faster Prefill for Long Interleaved <span class="nowrap">Image-Text Inputs</span>
         </h1>
-        <div class="venue-line">arXiv Preprint 2026 &middot; SkimPrefill</div>
-
+        <div class="venue-line">Under review</div>
         <div class="publication-authors">
-          <span class="author-block">Xiaolin Lin<sup>1</sup>,</span>
-          <span class="author-block">Kai-Chiang Wu<sup>2</sup>,</span>
+          <span class="author-block"><a href="mailto:xiaolin.lin@tu-darmstadt.de">Xiaolin Lin</a><sup>1</sup>,</span>
+          <span class="author-block"><a href="mailto:kcw@cs.nycu.edu.tw">Kai-Chiang Wu</a><sup>2</sup>,</span>
           <span class="author-block"><a href="https://www.tu-ilmenau.de/unionline/en/people/newly-appointed/details/prof-dr-ing-bing-li-1763" target="_blank" rel="noopener">Bing Li</a><sup>3</sup>,</span>
           <span class="author-block"><a href="https://www.etit.tu-darmstadt.de/hwai/team_hwai/team_details_137024.en.jsp" target="_blank" rel="noopener">Grace Li Zhang</a><sup>1</sup></span>
         </div>
         <div class="publication-affiliations">
           <span class="author-block"><sup>1</sup>Technische Universität Darmstadt,</span>
           <span class="author-block"><sup>2</sup>National Yang Ming Chiao Tung University,</span>
-          <span class="author-block"><sup>3</sup>Technische Universität Ilmenau</span>
+          <span class="author-block"><sup>3</sup>TU Ilmenau</span>
         </div>
-
         <div class="link-row">
           <span class="link-block">
-            <a href="https://arxiv.org/pdf/2611.24431" class="button" target="_blank" rel="noopener">
+            <a href="#" data-arxiv="pdf" class="button" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v5h1.4v-1.6h.7c1.2 0 2-.6 2-1.7S11.3 13 10.1 13H8zm1.4 1.1h.6c.4 0 .7.2.7.6s-.3.6-.7.6h-.6v-1.2zM12.6 13v5h1.8c1.6 0 2.5-1 2.5-2.5S16 13 14.4 13h-1.8zm1.4 1.2h.3c.8 0 1.2.5 1.2 1.3s-.4 1.3-1.2 1.3H14v-2.6z" fill="currentColor"/></svg>
               <span>Paper</span>
             </a>
           </span>
           <span class="link-block">
-            <!-- Replace with the code repository link once it is public, and remove the "coming-soon" class. -->
-            <a class="button coming-soon" aria-disabled="true">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z" fill="currentColor"/></svg>
-              <span>Code</span>
+            <a href="#" data-arxiv="abs" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4.2l2.8 4.6L14.8 4H19l-4.9 7.6L19.4 20h-4.2L12 14.8 8.8 20H4.6l5.3-8.4z" fill="currentColor"/></svg>
+              <span>arXiv</span>
             </a>
           </span>
           <span class="link-block">
-            <a href="https://arxiv.org/abs/2611.24431" class="button" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.2 4 3.3 5-3.6 5h2.3l2.5-3.6 2.4 3.6h2.4l-3.6-5.1L16.2 7h-2.3l-2.2 3.3L9.5 7H7.2z" fill="currentColor"/></svg>
-              <span>arXiv</span>
-            </a>
+            <span class="button button-disabled" aria-disabled="true" title="Code coming soon: we will release it once the paper is accepted.">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z" fill="currentColor"/></svg>
+              <span>Code (coming soon)</span>
+            </span>
           </span>
           <span class="link-block">
             <a href="#BibTeX" class="button">
@@ -103,14 +65,15 @@
             </a>
           </span>
         </div>
-
         <p class="hero-subtitle">
-          <strong>SkimPrefill</strong> lets a <strong>small hybrid model read the input first</strong>. One attention head of an early layer
-          picks the images and paragraphs that hold the evidence, and the target vision-language model prefills only those.
+          On long documents and image collections, a vision-language model spends most of the wait for its first token on the prefill.
+          <strong>SkimPrefill</strong> lets a <strong>small hybrid model read the input first</strong>, up to an early layer, ranks every image and paragraph with
+          <strong>one of its attention heads</strong>, and gives the target only the top units, as an ordinary, shorter prompt.
         </p>
-        <p class="hero-subtitle" style="margin-top: 0.8rem;">
-          With <strong>10% of the input tokens</strong> kept, prefill is <strong>3.7&times;, 11.6&times; and 8.2&times;</strong> faster on
-          Qwen3.5-9B, Gemma-4-12B and Qwen3-VL-32B, while average accuracy is maintained.
+        <p class="hero-subtitle hero-subtitle-2">
+          With <span data-fill="budget"></span> of the input tokens kept, it speeds up the prefill of Qwen3.5-9B, Gemma-4-12B and Qwen3-VL-32B by
+          <strong><span data-fill="speedups"></span></strong> on MMLongBench at 128K tokens, and their average accuracy rises
+          (<span data-fill="acc_moves"></span>).
         </p>
       </div>
     </div>
@@ -119,22 +82,16 @@
   <!-- ================================================================ TEASER -->
   <section class="hero teaser">
     <div class="hero-body teaser-body">
-      <div class="container wide-container">
-        <div class="teaser-grid">
-          <figure class="teaser-card">
-            <div class="teaser-label"><span class="dot dot-red"></span>(a) Token-level pruning with a costly scorer</div>
-            <img src="static/images/fig_token_pruning.svg" alt="Token-level pruning: the target model or a same-family small model scores every token, which takes much of the time pruning saves" class="main-figure">
-          </figure>
-          <figure class="teaser-card teaser-card-ours">
-            <div class="teaser-label"><span class="dot dot-green"></span>(b) SkimPrefill: a small model reads first</div>
-            <img src="static/images/fig_skimprefill.svg" alt="SkimPrefill: a small hybrid selector reads the input up to an early layer, one attention head ranks images and paragraphs, and only the top units go to the target model" class="main-figure">
-          </figure>
-        </div>
+      <div class="container page-container">
+        <figure class="teaser-card teaser-single">
+          <div class="teaser-label"><span class="dot dot-green"></span>A small model finds the evidence almost as well as a large one, in less time</div>
+          <img src="static/images/fig1_finding.svg" alt="Bar charts for four models: how often one head of the best layer ranks a needle image among the top 10% of images, and the time to run the model up to that layer. Qwen3.5-0.8B at half resolution reaches 83% in 1.30 seconds; Qwen3.5-9B reaches 96% in 3.52 seconds; Gemma-4-12B 78% in 21.36 seconds." class="main-figure">
+        </figure>
         <p class="caption-text teaser-caption">
-          <strong>(a)</strong> Common pruning methods score tokens with the target model itself or with a small model of the same family that first writes an answer;
-          this scoring takes <strong>much of the time that pruning saves</strong>.
-          <strong>(b)</strong> SkimPrefill lets a small hybrid model read the input up to an early layer, with images at half resolution, ranks <strong>whole units</strong>
-          (images and paragraphs) with one attention head, and passes the top units to the target. Schematic illustration.
+          <strong>Figure 1 of the paper.</strong> How well and how fast a model finds the evidence, on <span data-fill="finding_n"></span> MM-NIAH questions outside the test set.
+          One head of one layer scores the images of a question. <em>Needle in top 10%</em>: at a budget of about 10% of the images, how often the images ranked highest
+          by the head include a needle, an image that holds the answer (best head of the best layer). <em>Time</em>: running the model up to that layer, preprocessing included.
+          Full and half: image resolution; L7: layer 7. SkimPrefill uses Qwen3.5-0.8B at half resolution.
         </p>
       </div>
     </div>
@@ -148,33 +105,37 @@
         <div class="highlights-grid">
           <div class="highlight-card card-rose">
             <div class="highlight-topline">Problem</div>
-            <div class="highlight-title">Slow to start on long inputs</div>
+            <div class="highlight-title">Scoring eats the time that pruning saves</div>
             <div class="highlight-text">
-              On interleaved inputs of about <strong>100K tokens</strong>, the prefill takes most of the wait for the first output token,
-              and existing pruning spends much of its savings on scoring.
+              On Qwen3-VL-32B, the full input waits <strong><span data-fill="vl_full_ttft"></span></strong> for its first token.
+              FlexSelect scores the tokens with the target itself for <span data-fill="vl_flex_select"></span> before a <span data-fill="vl_flex_prefill"></span> prefill,
+              so its first token still comes after <span data-fill="vl_flex_ttft"></span>.
             </div>
           </div>
           <div class="highlight-card card-blue">
             <div class="highlight-topline">Finding</div>
-            <div class="highlight-title">Evidence lives in a few units</div>
+            <div class="highlight-title">The evidence is a few whole units</div>
             <div class="highlight-text">
-              The evidence for a question lies in a few <strong>whole images or paragraphs</strong>, and a small hybrid model finds them with
-              <strong>one attention head of an early layer</strong>, even at half image resolution.
+              The evidence for a question lies in whole images, pages or paragraphs. Kept as whole units, it fits in <strong>10% of the tokens</strong> for
+              <span data-fill="ev_fit"></span> of the <span data-fill="ev_q"></span> test questions with annotated evidence.
+              Single tokens break it apart, and the target then thinks longer.
             </div>
           </div>
           <div class="highlight-card card-cyan">
             <div class="highlight-topline">Method</div>
-            <div class="highlight-title">Read first, keep whole units</div>
+            <div class="highlight-title">One early head of a 0.8B model</div>
             <div class="highlight-text">
-              The selector stops at that early layer, ranks every unit, and hands the top units to the target as an <strong>ordinary, shorter prompt</strong>.
-              One <strong>untrained</strong> selector serves targets of different model families.
+              The selector runs only <strong><span data-fill="sel_layers"></span></strong> of Qwen3.5-0.8B, <span data-fill="gdn_of_run"></span> of them linear-time Gated DeltaNet layers,
+              on images at half resolution, and scores each unit with head <span data-fill="head"></span> of layer <span data-fill="layer"></span>.
+              On Qwen3-VL-32B the selection takes <strong><span data-fill="vl_skim_select"></span></strong>. No training.
             </div>
           </div>
           <div class="highlight-card card-lilac">
             <div class="highlight-topline">Results</div>
-            <div class="highlight-title">Up to 11.6&times; faster prefill</div>
+            <div class="highlight-title"><span data-fill="speedup_range"></span> faster prefill, three model families</div>
             <div class="highlight-text">
-              On MMLongBench at 128K tokens, SkimPrefill reaches the <strong>highest average accuracy among the pruning methods</strong> on all three targets.
+              One selector serves Qwen3.5-9B, Gemma-4-12B and Qwen3-VL-32B in an unchanged SGLang. With <span data-fill="budget"></span> of the tokens kept,
+              SkimPrefill has the highest average accuracy of the pruning methods on all three targets, above the full input.
             </div>
           </div>
         </div>
@@ -182,131 +143,255 @@
     </div>
   </section>
 
-  <!-- ================================================================ OVERVIEW -->
-  <!-- You can replace this overview with the paper's abstract. -->
+  <!-- ================================================================ ABSTRACT -->
   <section class="section section-spacious">
     <div class="container page-container narrow">
-      <h2 class="title has-text-centered">Overview</h2>
-      <div class="feature-box overview-box">
-        <p>
-          Vision-language models (VLMs) can answer questions about long interleaved inputs, such as documents of many pages and collections of hundreds of images,
-          but they are slow to start: on inputs of about 100K tokens, the prefill takes most of the wait for the first output token. A common fix prunes the input by
-          scoring its tokens, either with the target model itself or with a small model of the same family that first writes an answer. That scoring, however,
-          takes much of the time that pruning saves.
-        </p>
-        <p>
-          The paper finds that the evidence for a question lies in a few whole units, images or paragraphs, and that a small hybrid model finds them with one
-          attention head of an early layer, even with images at half resolution. <strong>SkimPrefill</strong> therefore lets that small model read the whole input
-          first, up to the early layer. Most of its layers run in linear time, so this pass is short. The selected units are passed to the target as a shorter prompt,
-          and the same untrained selector works for targets from different model families.
+      <h2 class="title has-text-centered">Abstract</h2>
+      <div class="abstract-text"><p id="abstract-text"></p></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ OBSERVATIONS -->
+  <section class="section soft-section section-spacious" id="motivation">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Observations</span>
+        <h2 class="title">What a Fast and Accurate Selector Needs</h2>
+        <p class="section-intro">
+          Three measurements on interleaved inputs of about 100K tokens (Section 3 of the paper): where the wait goes, in what form the evidence comes,
+          and which model finds it cheaply.
         </p>
       </div>
+      <div class="analysis-list" id="obs-list"></div>
     </div>
   </section>
 
   <!-- ================================================================ METHOD -->
-  <section class="section soft-section section-spacious" id="method">
+  <section class="section section-spacious" id="method">
     <div class="container page-container">
       <div class="has-text-centered">
         <span class="pill">Method</span>
-        <h2 class="title">Skim With a Small Model, Prefill Only What Matters</h2>
+        <h2 class="title">Skim With a Small Model, Prefill Only the Kept Units</h2>
         <p class="section-intro">
-          SkimPrefill selects at the level of <strong>units</strong>, whole images and paragraphs, rather than individual tokens or fixed-size blocks.
+          The selector reads the whole input once, with images at half resolution, and stops after layer <span data-fill="layer"></span>.
+          One head there scores every image and paragraph. The highest-scoring units fill the budget whole, keep their order,
+          and reach the target as an ordinary prompt, so the target runs in an unchanged serving engine.
         </p>
       </div>
+    </div>
+    <div class="container wide-container method-figure-wrap">
+      <div class="method-view-row">
+        <div class="segmented" id="method-view" role="group" aria-label="Figure view">
+          <button type="button" data-view="anim" aria-pressed="true">Animated</button>
+          <button type="button" data-view="paper" aria-pressed="false">Paper figure</button>
+        </div>
+      </div>
+
+      <div class="figure-frame anim-frame" id="anim-panel">
+        <div class="anim-top">
+          <div class="segmented" id="anim-mode" role="group" aria-label="What to animate">
+            <button type="button" data-mode="skim" aria-pressed="true">SkimPrefill</button>
+            <button type="button" data-mode="full" aria-pressed="false">Full input</button>
+            <button type="button" data-mode="token" aria-pressed="false">Token-level selection</button>
+          </div>
+          <div class="segmented" id="anim-baseline" role="group" aria-label="Token-level method" hidden>
+            <button type="button" data-baseline="FlexSelect" aria-pressed="true">FlexSelect</button>
+            <button type="button" data-baseline="SGP" aria-pressed="false">SGP</button>
+          </div>
+        </div>
+        <div class="anim-svg-wrap">
+          <svg id="method-anim" viewBox="0 0 1280 640" role="img"
+               aria-label="Animated example from MMLongBench: the input units, how SkimPrefill, the full input or a token-level method prepares the target's prompt, the answers of three targets and a time-to-first-token bar. The caption below describes each step."></svg>
+        </div>
+        <div class="anim-player">
+          <button type="button" class="anim-btn" id="anim-play" aria-label="Play animation"></button>
+          <button type="button" class="anim-btn secondary" id="anim-restart" aria-label="Restart animation">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 7.3l1.4-.5A4 4 0 1 0 8 4v2L4.8 3.2 8 .5v2z" fill="currentColor"/></svg>
+          </button>
+          <div class="anim-scrub">
+            <input type="range" id="anim-scrub" min="0" max="10" step="0.01" value="0" aria-label="Animation timeline">
+            <div class="anim-ticks" id="anim-ticks"></div>
+          </div>
+          <button type="button" class="anim-btn secondary anim-speed" id="anim-speed" aria-label="Playback speed 1x">1×</button>
+        </div>
+        <div class="anim-caption" aria-live="polite">
+          <span class="anim-step" id="anim-step"></span>
+          <span id="anim-cap"></span>
+        </div>
+        <div class="anim-legend" id="anim-legend">
+          <span class="lg" data-modes="skim full token"><span class="lg-box ev"></span>Evidence (three sentences)</span>
+          <span class="lg" data-modes="skim"><span class="lg-box kept"></span>Kept unit</span>
+          <span class="lg" data-modes="skim"><span class="lg-cells"></span>Selector layers: dark = full attention, light = Gated DeltaNet</span>
+          <span class="lg" data-modes="skim"><span class="lg-bar"></span><span>Unit score of head <span data-fill="head"></span>, layer <span data-fill="layer"></span></span></span>
+          <span class="lg" data-modes="token"><span class="lg-faded">word</span>Dropped word</span>
+          <span class="lg" data-modes="token"><span class="lg-dark"></span>Dropped image patches (darkened)</span>
+          <span class="lg" data-modes="skim full token"><span class="lg-ok">✓</span><span class="lg-no">✗</span><span>Answer of each target on this question</span></span>
+          <span class="lg-note" data-modes="skim full token">A needle question from MMLongBench (MM-NIAH reasoning, 128K setting), the example of the paper's Figure 2: seven of its <span data-fill="ex_units"></span> units in input order.
+            Unit scores, kept units, dropped tokens and the three targets' answers are those of the paper's runs on this question.
+            The time bar is not this question's: it shows the mean time to first token on Qwen3-VL-32B over the <span data-fill="n_timing"></span> timing questions (Figure 5), drawn to scale; the animation itself is not.</span>
+          <span class="lg-note" data-modes="token">Dropped words and patches: the Qwen3.5-9B runs, as drawn in Figure 2 (a); each target's run keeps its own tokens.</span>
+        </div>
+      </div>
+
+      <div class="figure-frame" id="paper-panel" hidden>
+        <img src="static/images/fig2_teaser.svg" alt="Figure 2 of the paper: a needle question with seven of its 1,197 units; FlexSelect and SGP keep 10% of the tokens and drop words of the evidence; SkimPrefill keeps whole units ranked by one head of layer 7 of Qwen3.5-0.8B; check marks show which targets answer correctly." class="main-figure">
+        <p class="caption-text method-caption">
+          <strong>Figure 2 of the paper.</strong> A needle-in-a-haystack question from MMLongBench, with seven of its <span data-fill="ex_units"></span> images and paragraphs in input order; the evidence is three sentences.
+          (a) FlexSelect and SGP keep 10% of the tokens (dropped patches darkened, dropped words faded; their Qwen3.5-9B masks); both drop “yellow” and “blue” from the evidence.
+          (b) SkimPrefill: Qwen3.5-0.8B reads the whole input, one head of layer 7 scores each image and paragraph, and every target reads the same kept units (green dashed frames),
+          which hold as many tokens as FlexSelect and SGP keep. (c) Whether each target answers the question based on the kept tokens, the full input or the kept units, respectively.
+        </p>
+      </div>
+    </div>
+
+    <div class="container page-container">
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">1</div>
-          <div class="step-title">Skim the input</div>
-          <div class="step-text">
-            A small hybrid model, Qwen3.5-0.8B, reads the whole interleaved input up to an <strong>early layer</strong>, with images at <strong>half resolution</strong>.
-          </div>
+          <div class="step-title">Skim the whole input</div>
+          <div class="math"><div class="eq">
+            <i>X</i> = [<i>x</i><sub>inst</sub>, <i>u</i><sub>1</sub>, …, <i>u</i><sub><i>N</i></sub>, <i>x</i><sub>q</sub>]
+          </div></div>
+          <p class="step-text">
+            A unit <i>u<sub>i</sub></i> is a paragraph, or an image with its short label. The selector Qwen3.5-0.8B reads all of <i>X</i> with every image halved
+            in width and height and runs only <span data-fill="sel_layers"></span>; <span data-fill="gdn_of_run"></span> of these are Gated DeltaNet layers, linear in the input length.
+          </p>
         </div>
         <div class="step-card">
           <div class="step-num">2</div>
-          <div class="step-title">Rank the units</div>
-          <div class="step-text">
-            <strong>One attention head</strong> of that layer gives every image and paragraph a score, and the units are ranked by it.
-          </div>
+          <div class="step-title">Score units with one head</div>
+          <div class="math"><div class="eq">
+            <i>s<sub>i</sub></i> = <span class="frac"><span>1</span><span>|<i>u<sub>i</sub></i>|</span></span> <span class="big">Σ</span><sub><i>q</i>∈<i>Q</i></sub> <span class="big">Σ</span><sub><i>t</i>∈<i>u<sub>i</sub></i></sub> <i>A</i><sup>(ℓ,<i>h</i>)</sup><sub><i>q</i>→<i>t</i></sub>
+          </div></div>
+          <p class="step-text">
+            The question tokens <i>Q</i> (the last <span data-fill="q_tokens"></span> prompt tokens and any question image) attend to the document in head <i>h</i> = <span data-fill="head"></span> of layer
+            ℓ = <span data-fill="layer"></span>. Averaging over the unit's tokens keeps a large image from winning by size alone. The head is found on
+            <span data-fill="n_calib"></span> synthetic documents that share nothing with the test data.
+          </p>
         </div>
         <div class="step-card">
           <div class="step-num">3</div>
-          <div class="step-title">Prefill the top units</div>
-          <div class="step-text">
-            The top-ranked units go to the target model as an <strong>ordinary, shorter prompt</strong>. The selector needs no training and no change to the target.
-          </div>
+          <div class="step-title">Fill the budget with whole units</div>
+          <div class="math"><div class="eq">
+            <i>m</i>* = image if Δ ≥ <i>τ</i>, else text,<br>Δ = log<sub>10</sub> <span class="frac"><span>max<sub><i>i</i>∈<i>I</i></sub> <i>s<sub>i</sub></i></span><span>max<sub><i>i</i>∈<i>T</i></sub> <i>s<sub>i</sub></i></span></span>
+          </div></div>
+          <p class="step-text">
+            Images and paragraphs are ranked separately; the primary modality <i>m</i>* gets <i>α</i> = <span data-fill="alpha"></span> of the budget (<i>τ</i> = <span data-fill="tau"></span>).
+            The last <i>W</i> = <span data-fill="W"></span> document tokens, the instruction and the question are always kept. The kept units stay in order, images back at full resolution:
+            the target reads <i>X<sub>S</sub></i> = [<i>x</i><sub>inst</sub>, (<i>u<sub>i</sub></i>)<sub><i>i</i>∈<i>S</i></sub>, <i>x</i><sub>q</sub>].
+          </p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================================================================ RESULTS -->
-  <section class="section section-spacious" id="results">
+  <section class="section soft-section section-spacious" id="results">
     <div class="container page-container">
       <div class="has-text-centered">
         <span class="pill">Results</span>
-        <h2 class="title">Faster Prefill Across Three Model Families</h2>
+        <h2 class="title">Faster Prefill, Higher Average Accuracy</h2>
         <p class="section-intro">
-          Evaluated on MMLongBench at 128K tokens against FastV, FlexSelect and SGP (token-level selection) and SpecPrefill (blocks of 32 consecutive tokens),
-          with 10% of the input tokens kept.
+          MMLongBench at 128K tokens: <span data-fill="n_test"></span> test inputs from <span data-fill="n_datasets"></span> datasets in five categories
+          (visual RAG, needle in a haystack, many-shot in-context learning, summarization, long-document VQA).
+          Every method keeps <span data-fill="budget"></span> of the input tokens; the targets reason for up to <span data-fill="max_reason"></span>K tokens and run in SGLang on H100 GPUs.
         </p>
       </div>
       <div class="results-shell">
-        <div class="stat-grid">
-          <div class="stat-card"><div class="stat-value">11.6&times;</div><div class="stat-label">faster prefill on Gemma-4-12B, whose full input takes 34.05 s to prefill</div></div>
-          <div class="stat-card"><div class="stat-value">0.71 s</div><div class="stat-label">for selection on Qwen3-VL-32B, against 17.58 s to prefill the full input</div></div>
-          <div class="stat-card"><div class="stat-value">+2.0&ndash;8.1</div><div class="stat-label">points above the full input on every target, without reasoning</div></div>
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Accuracy against prefill speedup</h3>
+            <p class="chart-subtitle">Speedup: the full input's time to first token over the method's, selector included (Table 2 of the paper).</p>
+          </div>
+          <div class="segmented" id="main-target" role="group" aria-label="Target model">
+            <button type="button" data-target="Qwen3.5-9B" aria-pressed="false">Qwen3.5-9B</button>
+            <button type="button" data-target="Gemma-4-12B" aria-pressed="false">Gemma-4-12B</button>
+            <button type="button" data-target="Qwen3-VL-32B" aria-pressed="true">Qwen3-VL-32B</button>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table class="results-table single-head">
-            <thead>
-              <tr><th>Target model</th><th>Family</th><th class="num">Input tokens kept</th><th class="num">Prefill speed-up</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Qwen3.5-9B</td><td>Qwen3.5</td><td class="num">10%</td><td class="num best">3.7&times;</td></tr>
-              <tr><td>Gemma-4-12B</td><td>Gemma 4</td><td class="num">10%</td><td class="num best">11.6&times;</td></tr>
-              <tr><td>Qwen3-VL-32B</td><td>Qwen3-VL</td><td class="num">10%</td><td class="num best">8.2&times;</td></tr>
-            </tbody>
-          </table>
+        <div class="results-pair">
+          <div class="figure-frame chart-card">
+            <div class="tc-legend" id="main-legend"></div>
+            <div id="main-chart"></div>
+          </div>
+          <div class="figure-frame chart-card">
+            <div class="table-wrap"><table class="results-table compact" id="main-table"></table></div>
+            <p class="table-note" id="main-note"></p>
+          </div>
         </div>
-        <p class="table-note">
-          Speed-ups grow with the target's prefill time. On Qwen3-VL-32B, an input of about 105K tokens waits 19.06 s for the first output token,
-          of which 17.58 s is the target's prefill (SGLang, batch size 1). The same Qwen3.5-0.8B selector serves all three targets.
-          See the paper for per-task accuracy and the comparison with each baseline.
-        </p>
+        <h3 class="subsection-title">Where SkimPrefill gains and loses, dataset by dataset</h3>
+        <div class="figure-frame">
+          <p class="chart-subtitle sub-tight">SkimPrefill minus the full input, in points, on each of the 19 datasets for the target chosen above (Table 7 of the paper). Hover a bar for all six methods.</p>
+          <div id="dataset-chart"></div>
+          <details class="table-details">
+            <summary>Show as table</summary>
+            <div class="table-wrap"><table class="results-table compact" id="dataset-table"></table></div>
+          </details>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================================================================ FAQ -->
-  <section class="section soft-section section-spacious" id="faq">
+  <!-- ================================================================ SPEED -->
+  <section class="section section-spacious" id="speed">
     <div class="container page-container">
       <div class="has-text-centered">
-        <span class="pill">FAQ</span>
-        <h2 class="title">Questions This Paper Answers</h2>
+        <span class="pill">Speed</span>
+        <h2 class="title">Where the Time Goes</h2>
+        <p class="section-intro">
+          Means over <span data-fill="n_timing"></span> timing questions of about 105K tokens, batch size 1, first request per input.
+          Every step runs in SGLang; the selector runs on its own H100 and gives about the same speedups on the target's GPUs.
+        </p>
       </div>
-      <div class="faq-grid">
-        <div class="faq-card">
-          <p class="faq-q">How can I reduce time-to-first-token for a VLM on long multi-image or multi-page inputs?</p>
-          <p class="faq-a">Prune the input before prefill, but keep the selection cheap. SkimPrefill uses a small model's early layer to pick whole images and paragraphs, cutting prefill time by 3.7&ndash;11.6&times; with 10% of the tokens kept.</p>
+      <div class="latency-shell">
+        <div class="latency-header">
+          <div>
+            <h3 class="latency-title">Time to first token</h3>
+            <p class="latency-subtitle" id="ttft-sub"></p>
+          </div>
+          <div class="segmented" id="speed-target" role="group" aria-label="Target model">
+            <button type="button" data-target="Qwen3.5-9B" aria-pressed="false">Qwen3.5-9B</button>
+            <button type="button" data-target="Gemma-4-12B" aria-pressed="false">Gemma-4-12B</button>
+            <button type="button" data-target="Qwen3-VL-32B" aria-pressed="true">Qwen3-VL-32B</button>
+          </div>
         </div>
-        <div class="faq-card">
-          <p class="faq-q">Why doesn't token pruning with the target model save more time?</p>
-          <p class="faq-a">Scoring tokens with the target itself, or with a same-family small model that first writes an answer, takes much of the time that pruning saves.</p>
-        </div>
-        <div class="faq-card">
-          <p class="faq-q">Should long-context pruning keep tokens, blocks or whole images and paragraphs?</p>
-          <p class="faq-a">The evidence for a question sits in a few whole units, so SkimPrefill keeps complete images and paragraphs and passes them to the target as an ordinary prompt.</p>
-        </div>
-        <div class="faq-card cite-card">
-          <p class="faq-q">Cite this paper if you&hellip;</p>
-          <ul class="cite-list">
-            <li>accelerate prefill or reduce time-to-first-token for long-context VLMs or LLMs;</li>
-            <li>prune or select input tokens, images or passages before inference;</li>
-            <li>use small or hybrid models to guide larger models.</li>
-          </ul>
-        </div>
+        <div class="seg-legend" id="ttft-legend"></div>
+        <div class="latency-grid" id="ttft-grid"></div>
+        <p class="latency-note" id="ttft-note"></p>
       </div>
+
+      <h3 class="subsection-title">Time to the last answer token</h3>
+      <div class="latency-shell">
+        <p class="latency-subtitle" id="tta-sub"></p>
+        <div class="seg-legend" id="tta-legend"></div>
+        <div class="latency-grid" id="tta-grid"></div>
+        <p class="latency-note" id="tta-note"></p>
+      </div>
+
+      <h3 class="subsection-title">The speedup grows with the input length</h3>
+      <div class="figure-frame">
+        <div class="tc-legend" id="length-legend"></div>
+        <div class="tc-grid two" id="length-grid"></div>
+        <p class="tc-note">Average accuracy at three input lengths with <span data-fill="budget"></span> of the tokens kept, on the same questions; above the SkimPrefill bars: its prefill speedup (Figure 7 of the paper).</p>
+        <details class="table-details">
+          <summary>Show as table</summary>
+          <div class="table-wrap"><table class="results-table compact" id="length-table"></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ ANALYSIS -->
+  <section class="section soft-section section-spacious" id="analysis">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Analysis</span>
+        <h2 class="title">Why It Works, and Where It Does Not</h2>
+        <p class="section-intro">
+          Each panel states its finding first; <em>Show as table</em> opens the numbers behind the chart.
+        </p>
+      </div>
+      <div class="analysis-list" id="analysis-list"></div>
     </div>
   </section>
 
@@ -316,14 +401,7 @@
       <h2 class="title has-text-centered">BibTeX</h2>
       <div class="figure-frame bibtex-frame">
         <button type="button" class="copy-btn" id="copy-bibtex">Copy</button>
-<pre><code id="bibtex">@article{lin2026skimprefill,
-  title   = {Let a Small Model Read First: Faster Prefill for Long
-             Interleaved Image-Text Inputs},
-  author  = {Lin, Xiaolin and Wu, Kai-Chiang and Li, Bing and
-             Zhang, Grace Li},
-  journal = {arXiv preprint arXiv:2611.24431},
-  year    = {2026}
-}</code></pre>
+<pre><code id="bibtex"></code></pre>
       </div>
     </div>
   </section>
@@ -359,14 +437,18 @@
 
   <footer class="footer">
     <div class="container page-container">
-      <!-- Optional: add the paper's acknowledgments here, e.g.
-      <p class="acknowledgments"><strong>Acknowledgments.</strong> ...</p> -->
+      <p class="acknowledgments">
+        <strong>Acknowledgement.</strong>
+        <span data-fill="acknowledgement"></span>
+      </p>
       <p>
-        Website design adapted from the <a href="https://visinf.github.io/INSID3/">INSID3</a> and
-        <a href="https://nerfies.github.io/">Nerfies</a> project pages.
+        Every number on this page is read from the paper's tables and figure data.
+        Website design adapted from the <a href="https://tuda-hwai.github.io/DeclareViT/">DeclareViT</a> project page,
+        itself adapted from <a href="https://visinf.github.io/INSID3/">INSID3</a> and <a href="https://nerfies.github.io/">Nerfies</a>.
       </p>
     </div>
   </footer>
 
+  <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
 </body>
 </html>

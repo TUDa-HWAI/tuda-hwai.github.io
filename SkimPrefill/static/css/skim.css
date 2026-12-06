@@ -27,7 +27,7 @@
   letter-spacing: 0.03em;
 }
 .method-name { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: 0.01em; margin-bottom: 0.2rem; }
-.method-name .gradient-word { background: linear-gradient(90deg, #2e7d4f 0%, #2a8fa3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* the name uses index.css's .gradient-word (blue → purple → pink), as on the other HWAI pages (user 12-06) */
 .hero-subtitle-2 { margin-top: 0.8rem; }
 .button-disabled { background: #9aa1ad; cursor: not-allowed; }
 .dot-green { background: var(--c-ours); }

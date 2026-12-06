@@ -1,4 +1,4 @@
-/* "More from HWAI" cards, copied verbatim from the earlier tuda-hwai.github.io/SkimPrefill page (commit 5a5754d, 2026-12-02). */
+/* "More from HWAI" cards, copied verbatim from the earlier tuda-hwai.github.io/projects/SkimPrefill page (commit 5a5754d, 2026-12-02). */
 .related-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

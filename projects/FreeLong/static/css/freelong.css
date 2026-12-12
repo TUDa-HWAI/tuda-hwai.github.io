@@ -1,0 +1,177 @@
+/* FreeLong additions to the DeclareViT styles (index.css). */
+
+:root {
+  /* one colour per method, as in the paper's figures (figures/print_size/paperstyle.py) */
+  --c-orig: #3F78B5;
+  --c-fl: #23996B;
+  --c-fl-text: #17704E;
+  --c-win: #cfcfcf;
+  --c-se: #8c8c8c;
+  --c-target: #4d4d4d;
+  --c-cap: #C8642B;
+  --c-need: #E9A820;
+  --c-kept: #A9DBC2;
+  --c-recent: #8D949C;
+}
+
+/* ------------------------------------------------------------------ hero */
+.private-badge {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  border: 1px dashed #c9a227;
+  background: #fffbea;
+  color: #7a5d00;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.acronym-line { font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: #3b4658; margin: -0.2rem 0 0.9rem; }
+.acronym-name { font-weight: 800; letter-spacing: 0.02em; }  /* colour: index.css .gradient-word, as on the other HWAI pages (user 12-06) */
+.hero-subtitle-2 { margin-top: 0.8rem; }
+.button-disabled { background: #9aa1ad; cursor: not-allowed; }
+.teaser-single { max-width: 680px; margin: 0 auto; }
+.teaser-single img { display: block; margin: 0 auto; width: 100%; }
+
+/* charts: text in viewBox units, never below 12.5 */
+.tc-ytick, .tc-xtick { font-size: 12.5px; }
+.tc-axis-title { font-size: 13px; }
+.tc-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc-grid.one { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.tc-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tc-svg .count-label { font-size: 13px; font-weight: 700; fill: #3b4658; }
+.tc-svg .end-label { font-size: 12.5px; font-weight: 700; }
+.tc-svg .val-label { font-size: 12.5px; font-weight: 700; fill: #22314d; text-anchor: middle; }
+.tc-svg .row-label { font-size: 13px; fill: #22314d; text-anchor: end; }
+.tc-svg .row-sub { font-size: 12.5px; fill: #7a8599; text-anchor: end; }
+/* value labels beside a bar or dot: own class, since index.css anchors .tc-ytick at the end */
+.tc-svg .val-text { font-size: 12.5px; font-weight: 700; fill: #22314d; text-anchor: start; }
+.tc-svg .val-text.end { text-anchor: end; }
+.tc-svg .grp-label { font-size: 13px; font-weight: 700; fill: #22314d; text-anchor: start; }
+.tc-svg .row-label-start { font-size: 12.5px; fill: #22314d; text-anchor: start; }
+.tc-svg .grp-label .sub-span { font-weight: 400; fill: #7a8599; font-size: 12.5px; }
+.tc-svg .gain-label { font-size: 13px; font-weight: 800; fill: var(--c-fl-text); }
+.tc-svg .r-label { font-size: 12.5px; fill: #5e656d; }
+.tc-svg .hit { fill: transparent; cursor: crosshair; }
+.tc-svg .dot-pick { cursor: pointer; }
+.tc-svg .crosshair { stroke: #c3c2b7; stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-head-row { flex-direction: row; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 0.8rem; }
+.chart-shell + .chart-shell { margin-top: 1.4rem; }
+.tc-legend { margin-top: 0.6rem; }
+.tc-item.static { cursor: default; }
+.tc-item.static:hover { background: transparent; }
+.tip-row { display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.tip-key { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+/* ------------------------------------------------------------------ finding */
+.drafter-picker { display: flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; margin-top: 0.9rem; }
+.drafter-picker .pick-group { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.6rem; flex-wrap: wrap; }
+.drafter-picker .pick-target { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-right: 0.1rem; }
+.drafter-picker button {
+  border: 1px solid #dfe4ec; background: #fff; color: #3b4658; border-radius: 999px;
+  font: inherit; font-size: 0.84rem; padding: 0.22rem 0.65rem; cursor: pointer;
+}
+.drafter-picker button:hover { background: #ebf1ff; }
+.drafter-picker button[aria-pressed="true"] { background: var(--c-orig); border-color: var(--c-orig); color: #fff; font-weight: 700; }
+.drafter-picker button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.explorer-body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 1.4rem; align-items: center; }
+.explorer-side { font-size: 0.95rem; line-height: 1.6; color: #4b5563; }
+.explorer-side .side-big { font-size: 1.9rem; font-weight: 800; color: var(--heading); line-height: 1.1; }
+.explorer-side .side-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem; }
+.explorer-side .side-fl { color: var(--c-fl-text); }
+.law-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
+.law-card {
+  margin: 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--c-orig);
+  border-radius: 16px; box-shadow: var(--shadow); padding: 1rem 1.2rem;
+}
+.law-card-2 { border-left-color: var(--c-fl); }
+.law-tag { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-orig); margin-bottom: 0.4rem; }
+.law-card-2 .law-tag { color: var(--c-fl-text); }
+.law-card p { margin: 0; font-size: 1.02rem; line-height: 1.65; color: #22314d; font-style: italic; }
+
+/* ------------------------------------------------------------------ method animation */
+.anim-qa { margin: 0.2rem 0 0.4rem; padding: 0.6rem 0.9rem; background: #f7f8fc; border-radius: 14px; font-size: 1rem; line-height: 1.7; min-height: 6.6rem; }
+.qa-row { display: flex; gap: 0.8rem; align-items: baseline; }
+.qa-label { flex: none; width: 5.2rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.qa-text { color: #22314d; }
+.qa-chunk { border-radius: 5px; padding: 0.05rem 0.12rem; margin: 0 0.04rem; transition: background 0.2s ease; }
+.qa-chunk.orig { background: #dbe7f5; box-shadow: inset 0 -2px 0 var(--c-orig); }
+.qa-chunk.orig.alt { background: #c6d8ee; }
+.qa-chunk.fl { background: #d5efe2; box-shadow: inset 0 -2px 0 var(--c-fl); }
+.qa-chunk.fl.alt { background: #bfe5d1; }
+.qa-chunk[hidden] { display: none; }
+#method-anim { display: block; width: 100%; min-width: 980px; height: auto; font-family: 'Google Sans', 'Noto Sans', system-ui, sans-serif; }
+#method-anim text { dominant-baseline: central; }
+.steps-meter { display: grid; gap: 0.35rem; }
+.meter-row { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.meter-row[hidden] { display: none; }
+.meter-name { display: inline-flex; align-items: center; gap: 0.4rem; width: 9.5rem; font-weight: 700; color: #22314d; }
+.steps-meter .meter-cells { grid-template-columns: repeat(13, 16px); }
+.meter-row#meter-orig .meter-cells span.on { background: var(--c-orig); }
+.meter-row#meter-fl .meter-cells span.on { background: var(--c-fl); }
+.meter-note { font-size: 0.88rem; color: #4b5563; }
+.lg-sq { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.08); }
+.lg-band { width: 22px; height: 12px; border-radius: 3px; display: inline-block; background: #e4eefa; border: 1px dashed #7fa4cf; }
+.method-caption { max-width: 1100px; margin: 0.9rem auto 0; }
+#paper-panel img { display: block; margin: 0 auto; width: 100%; }
+
+/* ------------------------------------------------------------------ results tables */
+.task-table { min-width: 980px; font-size: 0.9rem; }
+.task-table th, .task-table td { padding: 0.38rem 0.4rem; }
+.results-table td.group-cell { font-weight: 700; color: #22314d; text-align: left; }
+.results-table tr.group-start td { border-top: 1px solid #dfe3ea; }
+
+/* ------------------------------------------------------------------ analysis: one finding per row */
+.analysis-list { display: grid; gap: 1.1rem; }
+.analysis-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 1.8rem;
+  align-items: start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.6rem 1.2rem;
+}
+.analysis-source { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
+.analysis-text h3 { font-size: 1.22rem; line-height: 1.3; font-weight: 800; color: var(--heading); margin: 0 0 0.6rem; }
+.analysis-text p { font-size: 0.98rem; line-height: 1.7; color: #4b5563; margin: 0; }
+.analysis-text .segmented { margin-top: 0.9rem; }
+.analysis-fig { min-width: 0; }
+.analysis-fig .tc-legend { justify-content: flex-start; margin: 0 0 0.3rem; }
+.hbars { display: grid; gap: 0.5rem; }
+.hbar { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) 2.8rem; align-items: center; gap: 0.6rem; padding: 0.12rem 0; font-size: 0.93rem; color: #3b4658; cursor: default; }
+.hbar.has-extra { grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) 2.8rem 4.6rem; }
+.hbar.strong { font-weight: 800; color: var(--heading); }
+.hbar-track { position: relative; height: 13px; background: #eef2f8; border-radius: 0 4px 4px 0; }
+.hbar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; transition: width 0.6s ease; }
+.hbar-fill.outline { box-shadow: inset 0 0 0 1px #a9aeb6; }
+.hbar-val { text-align: right; font-variant-numeric: tabular-nums; }
+.hbar-extra { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.hbar-delta { position: absolute; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+
+@media screen and (max-width: 900px) {
+  .tc-grid.three, .tc-grid.two, .law-grid, .analysis-row, .explorer-body { grid-template-columns: minmax(0, 1fr); }
+  .tc-grid.three, .tc-grid.two { max-width: 560px; margin: 0 auto; }
+  #dl-grid { max-width: 440px; }
+  .hbar, .hbar.has-extra { grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr) 2.8rem; }
+  .hbar-extra { grid-column: 2 / -1; }
+  .qa-row { flex-direction: column; gap: 0; }
+  .meter-name { width: auto; }
+  .anim-caption { min-height: 6.6rem; }
+  .anim-qa { min-height: 11rem; }
+}
+/* narrow screens: reserve the tallest caption and answer so the player does not jump */
+@media screen and (max-width: 560px) {
+  .anim-caption { min-height: 10rem; }
+  .anim-qa { min-height: 14.4rem; }
+}
+@media screen and (max-width: 420px) {
+  .anim-caption { min-height: 13.2rem; }
+  .anim-qa { min-height: 16rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hbar-fill, .qa-chunk { transition: none; }
+}

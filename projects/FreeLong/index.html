@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Far, Not Just Long: drafters lose acceptance on long inputs mainly because the text they need lies far back. FreeLong brings it close, training-free and lossless.">
+  <meta name="author" content="Xiaolin Lin, Kai-Chiang Wu, Freddy Gabbay, Shaoyi Huang, Bing Li, Grace Li Zhang">
+  <title>Far, Not Just Long: What Limits Long-Context Speculative Decoding</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/freelong.css">
+  <link rel="stylesheet" href="./static/css/related.css">
+  <script defer src="./static/js/data.js"></script>
+  <script defer src="./static/js/main.js"></script>
+  <script defer src="./static/js/method_anim.js"></script>
+</head>
+<body>
+
+  <!-- ================================================================ HERO -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container page-container has-text-centered">
+        <h1 class="publication-title">
+          <span class="gradient-word">Far, Not Just Long</span>:
+          What Limits Long-Context Speculative Decoding
+        </h1>
+        <div class="acronym-line">
+          and <span class="acronym-name gradient-word">FreeLong</span>, a training-free fix that brings the needed text close
+        </div>
+        <div class="publication-authors" id="authors"></div>
+        <div class="publication-affiliations" id="affiliations"></div>
+        <div class="link-row">
+          <span class="link-block">
+            <a href="#" data-arxiv="pdf" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v5h1.4v-1.6h.7c1.2 0 2-.6 2-1.7S11.3 13 10.1 13H8zm1.4 1.1h.6c.4 0 .7.2.7.6s-.3.6-.7.6h-.6v-1.2zM12.6 13v5h1.8c1.6 0 2.5-1 2.5-2.5S16 13 14.4 13h-1.8zm1.4 1.2h.3c.8 0 1.2.5 1.2 1.3s-.4 1.3-1.2 1.3H14v-2.6z" fill="currentColor"/></svg>
+              <span>Paper</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <a href="#" data-arxiv="abs" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4.2l2.8 4.6L14.8 4H19l-4.9 7.6L19.4 20h-4.2L12 14.8 8.8 20H4.6l5.3-8.4z" fill="currentColor"/></svg>
+              <span>arXiv</span>
+            </a>
+          </span>
+          <span class="link-block">
+            <span class="button button-disabled" aria-disabled="true" title="Code coming soon: we will release it once the paper is accepted.">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4z" fill="currentColor"/></svg>
+              <span>Code (coming soon)</span>
+            </span>
+          </span>
+          <span class="link-block">
+            <a href="#BibTeX" class="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3z" fill="currentColor"/></svg>
+              <span>BibTeX</span>
+            </a>
+          </span>
+        </div>
+        <p class="hero-subtitle">
+          Speculative drafters lose acceptance on long inputs. The main reason is <strong>distance</strong>: the text a drafter needs
+          lies farther back than it met in training or can attend to. <strong>FreeLong</strong> lets the target pick that text and
+          moves it close, <strong>without training and without changing the output</strong>.
+        </p>
+        <p class="hero-subtitle hero-subtitle-2">
+          On RULER at <span data-fill="short_len"></span>, FreeLong lifts Qwen3-4B DFlash from <strong><span data-fill="d4_orig"></span></strong> to
+          <strong><span data-fill="d4_fl"></span></strong> tokens per step, and across <span data-fill="n_drafters"></span> released drafters it decodes
+          <strong><span data-fill="speed_target"></span>×</strong> faster than the target alone in SGLang.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TEASER -->
+  <section class="hero teaser">
+    <div class="hero-body teaser-body">
+      <div class="container page-container">
+        <figure class="teaser-card teaser-single">
+          <div class="teaser-label"><span class="dot dot-red"></span>Acceptance collapses once the needed text lies beyond the drafter's reach</div>
+          <img src="static/images/fig1_teaser.svg" alt="Two line charts. (a) Qwen3-4B EAGLE-3: tokens per step stay high while the needed numbers lie close and fall once they lie beyond the drafter's effective range, for three input lengths. (b) RULER on Qwen3-4B: as the input grows, the original drafters fall, FreeLong much less." class="main-figure">
+        </figure>
+        <p class="caption-text teaser-caption"><strong>Figure <span data-label="fig:teaser"></span> of the paper.</strong> <span id="teaser-caption"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ HIGHLIGHTS -->
+  <section class="section soft-section section-spacious">
+    <div class="container page-container">
+      <h2 class="title has-text-centered">Highlights</h2>
+      <div class="highlights-shell">
+        <div class="highlights-grid">
+          <div class="highlight-card card-rose">
+            <div class="highlight-topline">Problem</div>
+            <div class="highlight-title">Drafters lose long inputs</div>
+            <div class="highlight-text">
+              Qwen3-4B DFlash produces <strong><span data-fill="d4_4k"></span></strong> tokens per step on RULER at <span data-fill="len_first"></span> but only
+              <strong><span data-fill="d4_orig"></span></strong> at <span data-fill="short_len"></span>, although the target handles these inputs well.
+            </div>
+          </div>
+          <div class="highlight-card card-blue">
+            <div class="highlight-topline">Finding</div>
+            <div class="highlight-title">Distance costs more than length</div>
+            <div class="highlight-text">
+              For <strong><span data-fill="dist_pairs"></span> of <span data-fill="n_pairs"></span></strong> drafter–task pairs, moving the needed text back
+              lowers acceptance more than lengthening the input. Acceptance collapses once the text lies beyond the drafter's <strong>effective range</strong>.
+            </div>
+          </div>
+          <div class="highlight-card card-cyan">
+            <div class="highlight-topline">Method</div>
+            <div class="highlight-title">FreeLong brings the text close</div>
+            <div class="highlight-text">
+              The target's retrieval heads pick whole sentences; FreeLong renumbers them into a <strong><span data-fill="budget_label"></span>-token working set</strong>
+              with the most recent tokens. No training, and the target still verifies every token.
+            </div>
+          </div>
+          <div class="highlight-card card-lilac">
+            <div class="highlight-topline">Results</div>
+            <div class="highlight-title"><span data-fill="ruler_gain"></span>× acceptance on RULER</div>
+            <div class="highlight-text">
+              Across <span data-fill="n_drafters"></span> released drafters, <span data-fill="alb_gain"></span>× on AgentLongBench, and in SGLang
+              <strong><span data-fill="speed_orig"></span>×</strong> faster than the original drafters.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ ABSTRACT -->
+  <section class="section section-spacious">
+    <div class="container page-container narrow">
+      <h2 class="title has-text-centered">Abstract</h2>
+      <div class="feature-box abstract-box" id="abstract"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ FINDING -->
+  <section class="section soft-section section-spacious" id="finding">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Finding</span>
+        <h2 class="title">Far, Not Just Long</h2>
+        <p class="section-intro">
+          A long input gives a drafter more to read <strong>and</strong> pushes the text it needs farther back. To separate the two, the paper inserts
+          a <strong>needle</strong> (numbers, a passage, or the answer document of a question) at a distance <i>d</i> before the end of an input of
+          <i>L</i> tokens, and measures the acceptance length <i>τ</i>, the tokens each decoding step produces, of <span data-fill="n_grid_drafters"></span> released drafters.
+        </p>
+      </div>
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Moving the needle back costs more than lengthening the input</h3>
+            <p class="chart-subtitle">One dot per drafter. <i>y</i>: loss in <i>τ</i> as the needle moves from <span data-fill="d_near"></span> to <span data-fill="d_far"></span> tokens back
+              (<span data-fill="L_long"></span> input); <i>x</i>: loss as the input grows from <span data-fill="L_short"></span> to <span data-fill="L_long"></span>
+              (needle <span data-fill="d_len"></span> tokens back). Above the diagonal, distance costs more. Click a dot to open its curves below.</p>
+          </div>
+        </div>
+        <div class="tc-grid three" id="dl-grid"></div>
+        <div class="tc-legend" id="dl-legend"></div>
+      </div>
+
+      <div class="chart-shell explorer-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">The proximity law, drafter by drafter</h3>
+            <p class="chart-subtitle"><i>τ</i> against the needle's distance <i>d</i>, one line per input length. The dotted line marks the drafter's effective range <i>R</i>.</p>
+          </div>
+          <div class="segmented" id="prox-family" role="group" aria-label="Needle family">
+            <button type="button" data-family="numbers" aria-pressed="false">Numbers</button>
+            <button type="button" data-family="passage" aria-pressed="true">Passage</button>
+            <button type="button" data-family="multi-doc QA" aria-pressed="false">Multi-doc QA</button>
+            <button type="button" data-family="mean" aria-pressed="false">Mean, + FreeLong</button>
+          </div>
+        </div>
+        <div class="drafter-picker" id="prox-drafters" role="group" aria-label="Drafter"></div>
+        <div class="explorer-body">
+          <div class="chart-area" id="prox-chart"></div>
+          <aside class="explorer-side" id="prox-side"></aside>
+        </div>
+        <div class="tc-legend" id="prox-legend"></div>
+        <details class="table-details">
+          <summary>Show the effective range of every drafter as a table</summary>
+          <div class="table-wrap"><table class="results-table compact" id="range-table"></table></div>
+        </details>
+      </div>
+
+      <div class="law-grid">
+        <blockquote class="law-card">
+          <div class="law-tag">Proximity law</div>
+          <p id="law-text"></p>
+        </blockquote>
+        <blockquote class="law-card law-card-2">
+          <div class="law-tag">Placement principle</div>
+          <p id="principle-text"></p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ METHOD -->
+  <section class="section section-spacious" id="method">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Method</span>
+        <h2 class="title">FreeLong: Bring the Needed Text Close</h2>
+        <p class="section-intro">
+          After every verification step, FreeLong builds a <strong>working set</strong> of about <span data-fill="budget_label"></span> tokens and the drafter reads
+          it instead of the whole input, which stays in the cache. The target chooses the sentences, FreeLong renumbers them into the drafter's effective range
+          and repeats the best ones. Below is a <strong>real step</strong> from the paper: Qwen3-4B with its DFlash drafter on a multi-document question.
+        </p>
+      </div>
+    </div>
+    <div class="container wide-container method-figure-wrap">
+      <div class="method-view-row">
+        <div class="segmented" id="method-view" role="group" aria-label="Figure view">
+          <button type="button" data-view="anim" aria-pressed="true">Animated</button>
+          <button type="button" data-view="paper" aria-pressed="false">Paper figure</button>
+        </div>
+      </div>
+
+      <div class="figure-frame anim-frame" id="anim-panel">
+        <div class="anim-top">
+          <div class="segmented" id="anim-mode" role="group" aria-label="What to animate">
+            <button type="button" data-mode="original" aria-pressed="true">Original drafter</button>
+            <button type="button" data-mode="step" aria-pressed="false">FreeLong: one step</button>
+            <button type="button" data-mode="decode" aria-pressed="false">FreeLong: decoding</button>
+          </div>
+        </div>
+        <div class="anim-qa" id="anim-qa">
+          <div class="qa-row"><span class="qa-label">Question</span><span class="qa-text" id="anim-question"></span></div>
+          <div class="qa-row"><span class="qa-label">Answer</span><span class="qa-text" id="anim-answer"></span></div>
+        </div>
+        <div class="anim-svg-wrap">
+          <svg id="method-anim" viewBox="0 0 1280 480" role="img"
+               aria-label="Animated FreeLong step: the target's retrieval heads score the input's sentences, the best ones move into a short working set with renumbered positions, the drafter reads only this set and drafts a block of tokens, and the target verifies them against the full input. The caption below describes each step."></svg>
+        </div>
+        <div class="anim-player">
+          <button type="button" class="anim-btn" id="anim-play" aria-label="Play animation"></button>
+          <button type="button" class="anim-btn secondary" id="anim-restart" aria-label="Restart animation">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 7.3l1.4-.5A4 4 0 1 0 8 4v2L4.8 3.2 8 .5v2z" fill="currentColor"/></svg>
+          </button>
+          <div class="anim-scrub">
+            <input type="range" id="anim-scrub" min="0" max="10" step="0.01" value="0" aria-label="Animation timeline">
+            <div class="anim-ticks" id="anim-ticks"></div>
+          </div>
+          <button type="button" class="anim-btn secondary anim-speed" id="anim-speed" aria-label="Playback speed 1x">1×</button>
+        </div>
+        <div class="anim-caption" aria-live="polite">
+          <span class="anim-step" id="anim-step"></span>
+          <span id="anim-cap"></span>
+        </div>
+        <div class="anim-meter steps-meter" id="anim-meter">
+          <div class="meter-row" id="meter-orig"><span class="meter-name"><span class="lg-dot" style="background:#3F78B5"></span>Original drafter</span><span class="meter-cells" id="meter-cells-orig"></span><span class="meter-text" id="meter-text-orig"></span></div>
+          <div class="meter-row" id="meter-fl"><span class="meter-name"><span class="lg-dot" style="background:#23996B"></span>FreeLong</span><span class="meter-cells" id="meter-cells-fl"></span><span class="meter-text" id="meter-text-fl"></span></div>
+          <div class="meter-note" id="meter-note"></div>
+        </div>
+        <div class="anim-legend" id="anim-legend">
+          <span class="lg"><span class="lg-sq" style="background:#DADEE3"></span>Dropped sentence</span>
+          <span class="lg"><span class="lg-sq" style="background:#A9DBC2"></span>Kept sentence</span>
+          <span class="lg"><span class="lg-sq" style="background:#23996B"></span>Best three</span>
+          <span class="lg"><span class="lg-sq" style="background:#E9A820"></span>Needed sentence</span>
+          <span class="lg"><span class="lg-sq" style="background:#8D949C"></span>Most recent tokens</span>
+          <span class="lg"><span class="lg-band"></span>Drafter's effective range <i>R</i></span>
+          <span class="lg-note">Real data of the paper's Figure <span data-label="fig:method"></span>: every cell is a real sentence and its real score (bars on a square-root scale, the first tokens' bar cut);
+            the input row is drawn to scale. The answer text, the drafted words of the second FreeLong step and the tokens committed per step are the real decoding of this question.</span>
+          <span class="lg-note" data-modes="decode">The working set drawn is the one of the second step; FreeLong builds it anew after every step.</span>
+          <span class="lg-note" data-modes="original decode">Draft cells: accepted tokens in colour, the first rejected one crossed out; the target adds one token of its own per step.</span>
+        </div>
+      </div>
+
+      <div class="figure-frame" id="paper-panel" hidden>
+        <img src="static/images/fig4_method.svg" alt="The paper's method figure: the input's sentences with their retrieval-head scores, the working set in three parts, the target Qwen3-4B with its semantic retrieval heads, and the drafters" class="main-figure">
+        <p class="caption-text method-caption"><strong>Figure <span data-label="fig:method"></span> of the paper.</strong> <span id="method-caption"></span></p>
+      </div>
+    </div>
+    <div class="container page-container">
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Let the target choose</div>
+          <p class="step-text">
+            <span data-fill="heads_word"></span> semantic retrieval heads of target layer <span data-fill="layer"></span> score the input: the queries of the
+            <span data-fill="queries"></span> most recent tokens attend over the keys the target has cached anyway. Each sentence takes the score of its best token,
+            and whole sentences fill the budget, best first.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Move it close</div>
+          <p class="step-text">
+            The chosen sentences go, in text order, right before the <span data-fill="recent"></span> most recent tokens, and the working set is renumbered from 0.
+            Each sentence keeps its inner distances; it only comes closer to the end, within the drafter's effective range.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Repeat the best</div>
+          <p class="step-text">
+            <span data-fill="copies_word"></span> more copies of the <span data-fill="hot_word"></span> best sentences, the <em>hot block</em>, stand right before the recent tokens,
+            so they draw more of the drafter's attention. The target still verifies every draft token against the full input, so the output does not change.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ RESULTS -->
+  <section class="section soft-section section-spacious" id="results">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Results</span>
+        <h2 class="title">Every Released Drafter Accepts More</h2>
+        <p class="section-intro">
+          <span data-fill="n_drafters_cap"></span> released drafters on <span data-fill="n_targets"></span> targets, their weights unchanged, at <span data-fill="short_len"></span>
+          tokens for the Qwen3 targets and <span data-fill="long_len"></span> for the others. The baselines read the whole input (original), the most recent
+          <span data-fill="windowed"></span> tokens (Windowed), or <span data-fill="se_chunks"></span> chunks of <span data-fill="se_chunk_len"></span> tokens chosen by the
+          target's last layer and renumbered (SpecExtend).
+        </p>
+      </div>
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title" id="main-title">Acceptance length on RULER</h3>
+            <p class="chart-subtitle">Mean <i>τ</i> (tokens per step) over the benchmark's tasks. The label gives FreeLong over the original drafter; <i>k</i>: draft tokens per step.</p>
+          </div>
+          <div class="segmented" id="main-bench" role="group" aria-label="Benchmark">
+            <button type="button" data-bench="ruler" aria-pressed="true">RULER</button>
+            <button type="button" data-bench="alb" aria-pressed="false">AgentLongBench</button>
+          </div>
+        </div>
+        <div class="tc-legend" id="main-legend"></div>
+        <div class="chart-area" id="main-chart"></div>
+        <details class="table-details">
+          <summary>Show every task as a table</summary>
+          <div class="table-wrap"><table class="results-table task-table" id="main-table"></table></div>
+        </details>
+      </div>
+
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Acceptance stays as the input grows</h3>
+            <p class="chart-subtitle">RULER (<span data-fill="n_ruler_tasks"></span> tasks) from <span data-fill="len_first"></span> to the target's native context window. From <span data-fill="len_first"></span> to the longest length, the original drafters keep
+              <span data-fill="keep_orig"></span> of their <i>τ</i>, FreeLong <span data-fill="keep_fl"></span>.</p>
+          </div>
+          <div class="segmented" id="len-target" role="group" aria-label="Target model"></div>
+        </div>
+        <div class="tc-legend" id="len-legend"></div>
+        <div class="tc-grid" id="len-grid"></div>
+        <details class="table-details">
+          <summary>Show as table</summary>
+          <div class="table-wrap"><table class="results-table compact" id="len-table"></table></div>
+        </details>
+      </div>
+
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Code tasks with <span data-fill="code_range"></span> prompts</h3>
+            <p class="chart-subtitle">SWE-bench with the files to edit in the prompt, and LoCoDiff. FreeLong gets <span data-fill="swe_gain"></span>× the original drafters' <i>τ</i>
+              on SWE-bench and <span data-fill="loco_gain"></span>× on LoCoDiff.</p>
+          </div>
+          <div class="segmented" id="code-task" role="group" aria-label="Code task">
+            <button type="button" data-task="swe" aria-pressed="true">SWE-bench</button>
+            <button type="button" data-task="loco" aria-pressed="false">LoCoDiff</button>
+          </div>
+        </div>
+        <div class="chart-area" id="code-chart"></div>
+        <details class="table-details">
+          <summary>Show as table</summary>
+          <div class="table-wrap"><table class="results-table compact" id="code-table"></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ SPEED -->
+  <section class="section section-spacious" id="speed">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Speed</span>
+        <h2 class="title">Faster Decoding in SGLang</h2>
+        <p class="section-intro">
+          Time per token after the first, against the target alone, one request at a time on one H100. FreeLong decodes
+          <strong><span data-fill="speed_ruler"></span>×</strong> faster than the target on RULER and <strong><span data-fill="speed_alb"></span>×</strong> on AgentLongBench,
+          against <span data-fill="speed_ruler_orig"></span>× and <span data-fill="speed_alb_orig"></span>× for the original drafters.
+        </p>
+      </div>
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title" id="speed-title">Decoding speedup on RULER</h3>
+            <p class="chart-subtitle"><span data-fill="speed_lengths"></span>. Dashed: the target alone. Hover a bar for its value.</p>
+          </div>
+          <div class="segmented" id="speed-bench" role="group" aria-label="Benchmark">
+            <button type="button" data-bench="ruler" aria-pressed="true">RULER</button>
+            <button type="button" data-bench="alb" aria-pressed="false">AgentLongBench</button>
+          </div>
+        </div>
+        <div class="tc-legend" id="speed-legend"></div>
+        <div class="chart-area" id="speed-chart"></div>
+        <details class="table-details">
+          <summary>Show as table</summary>
+          <div class="table-wrap"><table class="results-table compact" id="speed-table"></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ ANALYSIS -->
+  <section class="section soft-section section-spacious" id="analysis">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Analysis</span>
+        <h2 class="title">Where the Text Lands Is What Matters</h2>
+        <p class="section-intro">One finding per row, each from a table of the paper. Unless a row says otherwise: Qwen3-4B DFlash on RULER at <span data-fill="short_len"></span>.</p>
+      </div>
+      <div class="analysis-list" id="analysis-list"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ BIBTEX -->
+  <section class="section section-spacious" id="BibTeX">
+    <div class="container page-container narrow">
+      <h2 class="title has-text-centered">BibTeX</h2>
+      <div class="figure-frame bibtex-frame">
+        <button type="button" class="copy-btn" id="copy-bibtex">Copy</button>
+        <pre><code id="bibtex"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ RELATED -->
+  <section class="section soft-section section-spacious" id="related">
+    <div class="container page-container">
+      <h2 class="title has-text-centered">More from HWAI</h2>
+      <div class="related-grid cols-4">
+        <a class="related-card" href="../SkimPrefill/">
+          <div class="related-venue">arXiv 2026</div>
+          <div class="related-title">SkimPrefill</div>
+          <div class="related-text">A small model picks the images and paragraphs a vision-language model reads, for faster prefill on long inputs.</div>
+        </a>
+        <a class="related-card" href="../CompressKV/">
+          <div class="related-venue">SuRE'26 &middot; 2026</div>
+          <div class="related-title">CompressKV</div>
+          <div class="related-text">KV-cache compression for long-context LLMs with semantic retrieval heads.</div>
+        </a>
+        <a class="related-card" href="../Basis_Sharing/">
+          <div class="related-venue">ICLR 2025</div>
+          <div class="related-title">Basis Sharing</div>
+          <div class="related-text">LLM weight compression by sharing SVD bases across layers.</div>
+        </a>
+        <a class="related-card" href="../DeclareViT/">
+          <div class="related-venue">arXiv 2026</div>
+          <div class="related-title">DeclareViT</div>
+          <div class="related-text">Read-only exit queries for efficient early-exit Vision Transformers.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container page-container has-text-centered">
+      <p class="acknowledgments">
+        <strong>Acknowledgement.</strong>
+        <span id="ack"></span>
+      </p>
+      <p>Every number on this page is read from the paper's tables and figure data. Page design adapted from
+        <a href="https://tuda-hwai.github.io/projects/DeclareViT/" target="_blank" rel="noopener">DeclareViT</a>, which credits
+        <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+</body>
+</html>

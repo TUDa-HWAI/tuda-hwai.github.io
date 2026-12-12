@@ -115,6 +115,8 @@
 .lg-band { width: 22px; height: 12px; border-radius: 3px; display: inline-block; background: #e4eefa; border: 1px dashed #7fa4cf; }
 .method-caption { max-width: 1100px; margin: 0.9rem auto 0; }
 #paper-panel img { display: block; margin: 0 auto; width: 100%; }
+#paper-panel { margin-bottom: 2.2rem; }
+.method-anim-title { text-align: center; margin: 0 0 0.9rem; }
 
 /* ------------------------------------------------------------------ results tables */
 .task-table { min-width: 980px; font-size: 0.9rem; }

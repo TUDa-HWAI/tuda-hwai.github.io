@@ -212,13 +212,12 @@
       </div>
     </div>
     <div class="container wide-container method-figure-wrap">
-      <div class="method-view-row">
-        <div class="segmented" id="method-view" role="group" aria-label="Figure view">
-          <button type="button" data-view="anim" aria-pressed="true">Animated</button>
-          <button type="button" data-view="paper" aria-pressed="false">Paper figure</button>
-        </div>
+      <div class="figure-frame" id="paper-panel">
+        <img src="static/images/fig4_method.svg" alt="The paper's method figure: the input's sentences with their retrieval-head scores, the working set in three parts, the target Qwen3-4B with its semantic retrieval heads, and the drafters" class="main-figure">
+        <p class="caption-text method-caption"><strong>Figure <span data-label="fig:method"></span> of the paper.</strong> <span id="method-caption"></span></p>
       </div>
 
+      <h3 class="chart-title method-anim-title">The same step, animated</h3>
       <div class="figure-frame anim-frame" id="anim-panel">
         <div class="anim-top">
           <div class="segmented" id="anim-mode" role="group" aria-label="What to animate">
@@ -267,11 +266,6 @@
           <span class="lg-note" data-modes="decode">The working set drawn is the one of the second step; FreeLong builds it anew after every step.</span>
           <span class="lg-note" data-modes="original decode">Draft cells: accepted tokens in colour, the first rejected one crossed out; the target adds one token of its own per step.</span>
         </div>
-      </div>
-
-      <div class="figure-frame" id="paper-panel" hidden>
-        <img src="static/images/fig4_method.svg" alt="The paper's method figure: the input's sentences with their retrieval-head scores, the working set in three parts, the target Qwen3-4B with its semantic retrieval heads, and the drafters" class="main-figure">
-        <p class="caption-text method-caption"><strong>Figure <span data-label="fig:method"></span> of the paper.</strong> <span id="method-caption"></span></p>
       </div>
     </div>
     <div class="container page-container">

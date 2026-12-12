@@ -670,7 +670,7 @@
     });
   }
   bindGroup(ui.mode, 'data-mode', function (m) { setMode(m); maybeAutoplay(); });
-  bindGroup(ui.view, 'data-view', function (v) {
+  if (ui.view) bindGroup(ui.view, 'data-view', function (v) { // no view toggle since 12-12: the paper figure is always shown above the animation
     state.view = v;
     ui.panel.hidden = v !== 'anim';
     ui.paper.hidden = v !== 'paper';

@@ -12,3 +12,4 @@ All projects are listed at [tuda-hwai.github.io/projects/](https://tuda-hwai.git
 - [NN2Logic](https://tuda-hwai.github.io/projects/NN2Logic/): Conversion of Neural Networks into Logic Flows for Edge Computing (DATE 2026)
 - [SkimPrefill](https://tuda-hwai.github.io/projects/SkimPrefill/): Let a Small Model Read First: Faster Prefill for Long Interleaved Image-Text Inputs (arXiv 2026)
 - [FreeLong](https://tuda-hwai.github.io/projects/FreeLong/): Far, Not Just Long: What Limits Long-Context Speculative Decoding (arXiv 2026)
+- [LEND](https://tuda-hwai.github.io/projects/LEND/): Ultra-Long-Context Speculative Decoding Needs Only One Reader (2026)

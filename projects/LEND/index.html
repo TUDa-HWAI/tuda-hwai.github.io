@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader</title>
+  <meta name="description" content="LEND: a speculative drafter trained on at most 4K tokens borrows one attention head group of the target model and handles inputs of up to 1M tokens.">
+  <meta name="author" content="Xiaolin Lin, Jingcun Wang, Kai-Chiang Wu, Bing Li, Grace Li Zhang">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/lend.css">
+  <link rel="stylesheet" href="./static/css/related.css">
+  <script defer src="./static/js/data.js"></script>
+  <script defer src="./static/js/main.js"></script>
+  <script defer src="./static/js/method_anim.js"></script>
+</head>
+<body>
+
+  <!-- ================================================================ HERO -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container page-container has-text-centered">
+        <h1 class="publication-title"><span class="gradient-word">LEND</span>: Ultra-Long-Context Speculative Decoding</h1>
+        <div class="publication-subtitle">Needs Only One Reader</div>
+        <div class="publication-authors" id="authors"></div>
+        <div class="publication-affiliations" id="affiliations"></div>
+        <div class="link-row">
+          <span class="link-block">
+            <a href="https://cdn.jsdelivr.net/gh/TUDa-HWAI/LEND@main/paper/LEND.pdf" class="button" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM8 13v5h1.4v-1.6h.7c1.2 0 2-.6 2-1.7S11.3 13 10.1 13H8zm1.4 1.1h.6c.4 0 .7.2.7.6s-.3.6-.7.6h-.6v-1.2zM12.6 13v5h1.8c1.6 0 2.5-1 2.5-2.5S16 13 14.4 13h-1.8zm1.4 1.2h.3c.8 0 1.2.5 1.2 1.3s-.4 1.3-1.2 1.3H14v-2.6z" fill="currentColor"/></svg>
+              <span>Paper</span>
+            </a>
+          </span>
+          <span class="link-block" id="code-link"></span>
+          <span class="link-block">
+            <a href="#BibTeX" class="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3z" fill="currentColor"/></svg>
+              <span>BibTeX</span>
+            </a>
+          </span>
+        </div>
+        <p class="release-note" id="release-note">We will release our code, the complete evaluation suite and the reproduction scripts shortly.</p>
+        <p class="hero-subtitle">
+          A drafter for speculative decoding has to follow an input that can reach a million tokens. The target model has already read it.
+          <strong>LEND</strong> (learn near, borrow far) trains the drafter to read only the last <span data-fill="window"></span> tokens
+          and lets it borrow <strong>one group of the target's attention heads</strong> to find everything else in the target's KV cache.
+        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+        <p class="hero-stats-note">LendSpark (DSpark built on LEND) against DSpark with Qwen3.5-4B. Both are trained on at most <span data-fill="train_len"></span> tokens. Averages over <span data-fill="n_sets"></span> long-input sets from <span data-first-len></span> to <span data-fill="max_len"></span> tokens; decoding speed in SGLang on one H100 GPU.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ TEASER -->
+  <section class="hero teaser">
+    <div class="hero-body teaser-body">
+      <div class="container page-container">
+        <figure class="teaser-card finding-card">
+          <div class="finding-head">
+            <div class="teaser-label"><span class="dot dot-lend"></span>Acceptance holds on long inputs, and the drafter's cache stays the same size</div>
+            <div class="segmented" id="teaser-view" role="group" aria-label="Figure view">
+              <button type="button" data-view="chart" aria-pressed="true">Chart</button>
+              <button type="button" data-view="paper" aria-pressed="false">Paper figure</button>
+            </div>
+          </div>
+          <div id="teaser-chart">
+            <div class="tc-legend" id="teaser-legend"></div>
+            <div class="teaser-pair">
+              <div><div class="tc-title">Tokens accepted per step</div><div id="teaser-tau"></div></div>
+              <div><div class="tc-title">The drafter's own KV cache per request</div><div id="teaser-kv"></div></div>
+            </div>
+          </div>
+          <div id="teaser-paper" hidden><img src="static/images/fig_teaser.svg" alt="Figure 1 of the paper: bar charts of the acceptance length and of the drafter's KV cache for DFlash, LendFlash, DSpark and LendSpark" class="main-figure"></div>
+        </figure>
+        <p class="caption-text teaser-caption">
+          <strong>Figure 1 of the paper</strong>, here up to <span data-fill="max_len"></span> tokens. Target Qwen3.5-4B; all drafters are trained on at most <span data-fill="train_len"></span> tokens.
+          <em>Short</em>: the mean over nine general-purpose benchmarks. A step gives at most eight tokens, the target's own token included.
+          DFlash and DSpark cache every input token; the LEND drafters cache the last <span data-fill="window"></span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ HIGHLIGHTS -->
+  <section class="section soft-section section-spacious">
+    <div class="container page-container">
+      <h2 class="title has-text-centered">Highlights</h2>
+      <div class="highlights-shell">
+        <div class="highlights-grid">
+          <div class="highlight-card card-rose">
+            <div class="highlight-topline">Problem</div>
+            <div class="highlight-title">The drafter reads the input a second time</div>
+            <div class="highlight-text">
+              Attending to the whole input needs long-context training and a KV cache that reaches <strong><span data-fill="kv_ds"></span></strong> at <span data-fill="max_len"></span> tokens.
+              A sliding window keeps the cache small and drops everything before it.
+            </div>
+          </div>
+          <div class="highlight-card card-blue">
+            <div class="highlight-topline">Finding</div>
+            <div class="highlight-title">One head group finds what the answer needs</div>
+            <div class="highlight-text">
+              While the target writes an answer, one of its <span data-fill="n_groups"></span> head groups puts <strong><span data-fill="share_4k"></span></strong> of its attention on the sentence that holds it at
+              <span data-fill="train_len"></span> tokens, and still <strong><span data-fill="share_1m"></span></strong> at <span data-fill="max_len"></span>.
+            </div>
+          </div>
+          <div class="highlight-card card-cyan">
+            <div class="highlight-topline">Method</div>
+            <div class="highlight-title">Learn near, borrow far</div>
+            <div class="highlight-text">
+              Every draft layer learns to read the last <span data-fill="window"></span> tokens. Frozen copies of that head group read the rest from the target's cache,
+              and a gate decides how much of it to take. Parallel drafters such as DFlash and DSpark can be built on LEND without changing their training.
+            </div>
+          </div>
+          <div class="highlight-card card-lilac">
+            <div class="highlight-topline">Results</div>
+            <div class="highlight-title">Fast up to <span data-fill="max_len"></span> tokens</div>
+            <div class="highlight-text">
+              Trained on at most <span data-fill="train_len"></span> tokens, LendSpark speeds up decoding on both Qwen3.5 targets by <strong><span data-fill="speed_range"></span>×</strong> from <span data-first-len></span> to <span data-fill="max_len"></span>.
+              DSpark is slower than the target alone at <span data-long-len></span> tokens.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ ABSTRACT -->
+  <section class="section section-spacious">
+    <div class="container page-container narrow">
+      <h2 class="title has-text-centered">Abstract</h2>
+      <div class="abstract-text"><p id="abstract"></p></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ FINDING -->
+  <section class="section soft-section section-spacious" id="finding">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Finding</span>
+        <h2 class="title">The Target Has a Reader, and a Drafter Can Borrow It</h2>
+        <p class="section-intro">
+          One sentence of a long input, the needle, holds the answer. How much of its attention does each head group of Qwen3.5-4B put on this sentence while the answer is written?
+        </p>
+      </div>
+      <div class="figure-frame">
+        <div class="finding-head">
+          <div>
+            <h3 class="chart-title">The same group leads at every length</h3>
+            <p class="chart-subtitle">Each cell is one head group. Framed: the <strong>reader</strong>, layer <span data-fill="layer"></span>, key–value head <span data-fill="kv_head"></span>, chosen once, on multi-key questions at <span data-fill="rank_len"></span> tokens.</p>
+          </div>
+          <div class="segmented" id="finding-view" role="group" aria-label="Figure view">
+            <button type="button" data-view="chart" aria-pressed="true">Chart</button>
+            <button type="button" data-view="paper" aria-pressed="false">Paper figure</button>
+          </div>
+        </div>
+        <div id="finding-chart">
+          <div class="heat-grid" id="heat-grid"></div>
+          <div class="heat-scale" id="heat-scale"></div>
+          <h3 class="chart-title sub-title">Borrowed by the drafter, it still lands on the needle</h3>
+          <p class="chart-subtitle">The share of the needle in the far read of each draft layer of LendSpark, whose queries come from the drafter's own states. The first layer starts from the embedding of the mask token, which knows nothing of the input yet.</p>
+          <div class="table-wrap"><table class="land-table" id="land-table"></table></div>
+        </div>
+        <div id="finding-paper" hidden><img src="static/images/fig_reader_landing.svg" alt="Figure 2 of the paper: heat maps of the attention of every head group on the needle at three input lengths, and the far read of each draft layer" class="main-figure narrow-figure"></div>
+        <p class="tc-note">RULER, three single-needle tasks, questions that the target answers correctly (Figure 2 of the paper).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ METHOD -->
+  <section class="section section-spacious" id="method">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Method</span>
+        <h2 class="title">Learn Near, Borrow Far</h2>
+        <p class="section-intro">
+          The near read is trained and sees the same small window at every input length. The far read has no trainable weight of its own: it runs the target's heads on the target's cache.
+        </p>
+      </div>
+    </div>
+    <div class="container wide-container method-figure-wrap">
+      <div class="figure-frame" id="paper-panel">
+        <img src="static/images/fig_arch.svg" alt="Figure 3 of the paper: the target lends the drafter its hidden states and the KV cache of one head group; inside a draft layer, a gate computed from the near read scales the far read" class="main-figure">
+        <p class="caption-text method-caption"><strong>Figure 3 of the paper.</strong> <span id="method-caption"></span></p>
+      </div>
+
+      <h3 class="subsection-title method-anim-title">One round, animated</h3>
+      <div class="figure-frame anim-frame" id="anim-panel">
+        <div class="anim-top">
+          <div class="segmented" id="anim-example" role="group" aria-label="Example">
+            <button type="button" data-example="code" aria-pressed="true">Code task</button>
+            <button type="button" data-example="needle" aria-pressed="false">Needle question</button>
+          </div>
+          <div class="segmented" id="anim-mode" role="group" aria-label="What to animate">
+            <button type="button" data-mode="ds" aria-pressed="true">DSpark: one round</button>
+            <button type="button" data-mode="lend" aria-pressed="false">LendSpark: the same round</button>
+            <button type="button" data-mode="race" aria-pressed="false">The whole answer</button>
+          </div>
+        </div>
+        <p class="anim-task" id="anim-task"></p>
+        <div class="anim-svg-wrap">
+          <svg id="method-anim" viewBox="0 0 1280 520" role="img" aria-label="Animated example: the input, what the drafter reads, the drafted tokens and what the target accepts. The caption below describes each step."></svg>
+        </div>
+        <div class="anim-player">
+          <button type="button" class="anim-btn" id="anim-play" aria-label="Play animation"></button>
+          <button type="button" class="anim-btn secondary" id="anim-restart" aria-label="Restart animation">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.2 7.3l1.4-.5A4 4 0 1 0 8 4v2L4.8 3.2 8 .5v2z" fill="currentColor"/></svg>
+          </button>
+          <div class="anim-scrub">
+            <input type="range" id="anim-scrub" min="0" max="10" step="0.01" value="0" aria-label="Animation timeline">
+            <div class="anim-ticks" id="anim-ticks"></div>
+          </div>
+          <button type="button" class="anim-btn secondary anim-speed" id="anim-speed" aria-label="Playback speed 1x">1×</button>
+        </div>
+        <div class="anim-caption" aria-live="polite">
+          <span class="anim-step" id="anim-step"></span>
+          <span id="anim-cap"></span>
+        </div>
+        <div class="anim-answers" id="anim-answers">
+          <div class="ans-box" id="ans-ds"><div class="ans-head"><span class="method-key key-ds"></span>DSpark <span class="ans-count" id="count-ds"></span></div><pre id="text-ds"></pre></div>
+          <div class="ans-box" id="ans-lend"><div class="ans-head"><span class="method-key key-lend"></span>LendSpark <span class="ans-count" id="count-lend"></span></div><pre id="text-lend"></pre></div>
+        </div>
+        <p class="lg-note" id="anim-note"></p>
+      </div>
+    </div>
+
+    <div class="container page-container">
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Near read: learned</div>
+          <div class="math"><div class="eq"><b>h</b><sup>near</sup> = softmax(<b>QK</b><sup>⊤</sup> / √<i>d<sub>h</sub></i>) <b>V</b><br><b>K</b>, <b>V</b> from [<b>C</b><sub><i>t</i>−<i>W</i>+1:<i>t</i></sub>; <b>Z</b>]</div></div>
+          <p class="step-text">The block <b>Z</b> of draft tokens attends to itself and to the last <i>W</i> = <span data-fill="window"></span> tokens, described by the target's hidden states <b>C</b>. Continuing from these tokens is the same task at every input length, so short training sequences are enough.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Far read: borrowed</div>
+          <div class="math"><div class="eq"><b>h</b><sup>far</sup> = softmax(<b>Z</b> <i>W<sup>Q</sup></i> <b>K</b><sub>target</sub><sup>⊤</sup> / √<i>d<sub>h</sub></i>) <b>V</b><sub>target</sub></div></div>
+          <p class="step-text">A frozen copy of the reader's query projection <i>W<sup>Q</sup></i> turns the block into queries. The keys and values are already in the target's KV cache. On long inputs, the reader's own scores pick <span data-fill="sel"></span> positions once per round.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">The near read gates the far read</div>
+          <div class="math"><div class="eq"><b>o</b> = rep(<b>h</b><sup>far</sup>) ⊙ σ(<b>h</b><sup>near</sup> <i>W<sup>G</sup></i>) + <b>h</b><sup>near</sup></div></div>
+          <p class="step-text">The far read has <span data-fill="heads"></span> heads and is repeated to the <span data-fill="draft_heads"></span> heads of the draft layer. The matrix <i>W<sup>G</sup></i> of the gate is the only trainable weight that LEND adds to a layer. Loss, data and optimizer stay those of the drafter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ RESULTS -->
+  <section class="section soft-section section-spacious" id="results">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Results</span>
+        <h2 class="title">Acceptance up to <span data-fill="max_len"></span> Tokens</h2>
+        <p class="section-intro">
+          Code repositories, agent logs, retrieval and question answering: seven benchmarks at one or more lengths, <span data-fill="n_sets"></span> sets in all. Every drafter is trained with one recipe on at most <span data-fill="train_len"></span> tokens.
+        </p>
+      </div>
+      <div class="results-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Tokens accepted per step</h3>
+            <p class="chart-subtitle" id="main-sub"></p>
+          </div>
+          <div class="segmented" id="main-target" role="group" aria-label="Target model"></div>
+        </div>
+        <div class="tc-legend" id="main-legend"></div>
+        <div class="tc-grid three" id="main-grid"></div>
+        <details class="table-details" open>
+          <summary>Every drafter on every set</summary>
+          <div class="table-wrap"><table class="results-table compact wide-table" id="main-table"></table></div>
+        </details>
+      </div>
+
+      <h3 class="subsection-title">Against windows and long training</h3>
+      <div class="results-shell">
+        <p class="chart-subtitle">Drafters that read the input themselves can also be held to their last <span data-fill="train_len"></span> positions or be trained for three more epochs on LongAlign with sequences of up to <span data-mid-len></span> tokens (Table 5 and Figure 4 of the paper, Qwen3.5-4B).</p>
+        <div class="tc-legend" id="win-legend"></div>
+        <div class="tc-grid three" id="win-grid"></div>
+        <details class="table-details">
+          <summary>Show as table</summary>
+          <div class="table-wrap"><table class="results-table compact" id="win-table"></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ SPEED -->
+  <section class="section section-spacious" id="speed">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Speed</span>
+        <h2 class="title">The Cost of a Draft Stays Flat up to <span data-fill="max_len"></span> Tokens</h2>
+        <p class="section-intro">Measured in SGLang on H100 GPUs with greedy decoding and one request open.</p>
+      </div>
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Decoding speedup over the target alone</h3>
+            <p class="chart-subtitle">Mean over the sets of each length; <em>Short</em>: nine general-purpose benchmarks.</p>
+          </div>
+          <div class="segmented" id="speed-target" role="group" aria-label="Target model"></div>
+        </div>
+        <div class="tc-legend" id="speed-legend"></div>
+        <div id="speed-chart"></div>
+        <p class="tc-note" id="speed-note"></p>
+        <p class="tc-note" id="request-note"></p>
+        <details class="table-details">
+          <summary>Every drafter on every set</summary>
+          <div class="table-wrap"><table class="results-table compact wide-table" id="speed-table"></table></div>
+        </details>
+      </div>
+
+      <div class="chart-shell">
+        <div class="chart-head chart-head-row">
+          <div>
+            <h3 class="chart-title">Where the time of a round goes</h3>
+            <p class="chart-subtitle">Each round runs the drafter once and the target once (RULER, Qwen3.5-4B).</p>
+          </div>
+          <div class="segmented" id="round-len" role="group" aria-label="Input length"></div>
+        </div>
+        <div class="tc-legend" id="round-legend"></div>
+        <div id="round-chart" class="round-chart"></div>
+        <p class="tc-note" id="round-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ ANALYSIS -->
+  <section class="section soft-section section-spacious" id="analysis">
+    <div class="container page-container">
+      <div class="has-text-centered">
+        <span class="pill">Analysis</span>
+        <h2 class="title">One Reader Is Enough</h2>
+        <p class="section-intro">One finding per row, each from a table of the paper (Qwen3.5-4B, tokens accepted per step).</p>
+      </div>
+      <div class="analysis-list" id="analysis-list"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ BIBTEX -->
+  <section class="section section-spacious" id="BibTeX">
+    <div class="container page-container narrow">
+      <h2 class="title has-text-centered">BibTeX</h2>
+      <div class="figure-frame bibtex-frame">
+        <button type="button" class="copy-btn" id="copy-bibtex">Copy</button>
+        <pre><code id="bibtex"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ RELATED -->
+  <section class="section soft-section section-spacious" id="related">
+    <div class="container page-container">
+      <h2 class="title has-text-centered">More from HWAI</h2>
+      <div class="related-grid cols-4">
+        <a class="related-card" href="../FreeLong/">
+          <div class="related-venue">arXiv 2026</div>
+          <div class="related-title">FreeLong</div>
+          <div class="related-text">Training-free, lossless speculative decoding on long inputs: the target picks the far-back text a drafter needs and moves it close.</div>
+        </a>
+        <a class="related-card" href="../SkimPrefill/">
+          <div class="related-venue">arXiv 2026</div>
+          <div class="related-title">SkimPrefill</div>
+          <div class="related-text">A small model picks the images and paragraphs a vision-language model reads, for faster prefill on long inputs.</div>
+        </a>
+        <a class="related-card" href="../CompressKV/">
+          <div class="related-venue">SuRE'26 &middot; 2026</div>
+          <div class="related-title">CompressKV</div>
+          <div class="related-text">KV-cache compression for long-context LLMs with semantic retrieval heads.</div>
+        </a>
+        <a class="related-card" href="../Basis_Sharing/">
+          <div class="related-venue">ICLR 2025</div>
+          <div class="related-title">Basis Sharing</div>
+          <div class="related-text">LLM weight compression by sharing SVD bases across layers.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container page-container has-text-centered">
+      <p>Every number on this page is read from the paper or from the runs behind it. Page design adapted from
+        <a href="https://tuda-hwai.github.io/projects/DeclareViT/" target="_blank" rel="noopener">DeclareViT</a>, which credits
+        <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+</body>
+</html>

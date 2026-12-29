@@ -292,9 +292,12 @@
     document.getElementById('method-caption').innerHTML = D.captions.method;
     var surname = function (n) { var p = n.split(' '); return p[p.length - 1] + ', ' + p.slice(0, -1).join(' '); };
     var bib = '@misc{lin2026lend,\n' +
-      '  title  = {' + D.title.replace('LEND', '{LEND}').replace('Only One Reader', 'Only One Reader') + '},\n' +
-      '  author = {' + D.authors.map(function (a) { return surname(a.name); }).join(' and ') + (D.authors_open ? ' and others' : '') + '},\n' +
-      '  year   = {2026}\n}';
+      '  title         = {' + D.title.replace('LEND', '{LEND}').replace('Only One Reader', 'Only One Reader') + '},\n' +
+      '  author        = {' + D.authors.map(function (a) { return surname(a.name); }).join(' and ') + (D.authors_open ? ' and others' : '') + '},\n' +
+      '  year          = {2026},\n' +
+      '  eprint        = {2612.45079},\n' +
+      '  archivePrefix = {arXiv},\n' +
+      '  primaryClass  = {cs.CL}\n}';
     document.getElementById('bibtex').textContent = bib;
     var copy = document.getElementById('copy-bibtex');
     copy.addEventListener('click', function () {
